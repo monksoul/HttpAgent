@@ -9,7 +9,7 @@ public class HttpBuilderTests
     [Fact]
     public void Setup_ReturnOK()
     {
-        var httpRequestBuilder = HttpRequestBuilder.Setup;
+        var httpRequestBuilder = HttpBuilder.Setup;
         Assert.NotNull(httpRequestBuilder);
         Assert.Null(httpRequestBuilder.HttpMethod);
         Assert.Null(httpRequestBuilder.RequestUri);

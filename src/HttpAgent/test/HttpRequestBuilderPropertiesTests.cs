@@ -59,6 +59,7 @@ public class HttpRequestBuilderPropertiesTests
         Assert.Null(httpRequestBuilder2.TimeoutOptions);
         Assert.Null(httpRequestBuilder2.AccessTokenData);
         Assert.Null(httpRequestBuilder2.QuotaKey);
+        Assert.Null(httpRequestBuilder2.Items);
         Assert.False(httpRequestBuilder2.EnsureSuccessStatusCodeEnabled);
         Assert.False(httpRequestBuilder2.DisableCacheEnabled);
         Assert.Null(httpRequestBuilder2.RequestEventHandlerType);
@@ -90,10 +91,10 @@ public class HttpRequestBuilderPropertiesTests
         Assert.Null(httpRequestBuilder2.MockedException);
 
         Assert.NotNull(HttpRequestBuilder.CachedProperties);
-        Assert.Equal(65, HttpRequestBuilder.CachedProperties.Value.Length);
+        Assert.Equal(66, HttpRequestBuilder.CachedProperties.Value.Length);
 
         Assert.Equal(
-            "RequestUri|HttpMethod|TraceIdentifier|ContentType|ContentEncoding|RawContent|Headers|ContentHeaders|HeadersToRemove|Fragment|PathSegments|PathSegmentsToRemove|QueryParameters|QueryParametersSorter|QueryParametersToRemove|ReplacedQueryParameterKeys|PathParameters|ObjectPathParameters|Cookies|CookiesToRemove|HttpClientName|MaxResponseContentBufferSize|AuthenticationHeader|Properties|BaseAddress|Version|HttpClientProvider|HttpContentProcessorProviders|HttpContentConverterProviders|OnPreSetContent|OnPreSendRequest|OnPostReceiveResponse|OnRequestFailed|MultipartFormDataBuilder|OmitContentType|CompletionOption|RetryOptions|TimeoutOptions|AccessTokenData|QuotaKey|EnsureSuccessStatusCodeEnabled|DisableCacheEnabled|RequestEventHandlerType|Disposables|HttpClientPooling|HttpClientPoolingEnabled|ProfilerEnabled|ProfilerPredicate|StandardRequestHeadersEnabled|AutoSetHostHeaderEnabled|ProfilerDisabled|StatusCodeHandlers|SuppressExceptionTypes|AssertionsEnabled|RequestAssertions|ResponseAssertions|OnUriBuilding|OnRedirect|JsonResponseWrapperEnabled|JsonResponseStringUnwrapEnabled|SuppressTokenManagement|RemoveTrailingSlashEnabled|ETagEnabled|MockedResponse|MockedException",
+            "RequestUri|HttpMethod|TraceIdentifier|ContentType|ContentEncoding|RawContent|Headers|ContentHeaders|HeadersToRemove|Fragment|PathSegments|PathSegmentsToRemove|QueryParameters|QueryParametersSorter|QueryParametersToRemove|ReplacedQueryParameterKeys|PathParameters|ObjectPathParameters|Cookies|CookiesToRemove|HttpClientName|MaxResponseContentBufferSize|AuthenticationHeader|Properties|BaseAddress|Version|HttpClientProvider|HttpContentProcessorProviders|HttpContentConverterProviders|OnPreSetContent|OnPreSendRequest|OnPostReceiveResponse|OnRequestFailed|MultipartFormDataBuilder|OmitContentType|CompletionOption|RetryOptions|TimeoutOptions|AccessTokenData|QuotaKey|Items|EnsureSuccessStatusCodeEnabled|DisableCacheEnabled|RequestEventHandlerType|Disposables|HttpClientPooling|HttpClientPoolingEnabled|ProfilerEnabled|ProfilerPredicate|StandardRequestHeadersEnabled|AutoSetHostHeaderEnabled|ProfilerDisabled|StatusCodeHandlers|SuppressExceptionTypes|AssertionsEnabled|RequestAssertions|ResponseAssertions|OnUriBuilding|OnRedirect|JsonResponseWrapperEnabled|JsonResponseStringUnwrapEnabled|SuppressTokenManagement|RemoveTrailingSlashEnabled|ETagEnabled|MockedResponse|MockedException",
             string.Join('|', HttpRequestBuilder.CachedProperties.Value.Select(u => u.Name)));
 
         Assert.Equal([

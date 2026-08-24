@@ -1485,6 +1485,11 @@ public class HttpRequestBuilderMethodsTests
         Assert.Equal("Basic " + base64Credentials, httpRequestBuilder.AuthenticationHeader.ToString());
         Assert.Equal("Basic", httpRequestBuilder.AuthenticationHeader.Scheme);
 
+        Assert.NotNull(httpRequestBuilder.Items);
+        Assert.Equal("Basic", httpRequestBuilder.Items[Constants.INTERNAL_AUTH_SCHEME_KEY]);
+        Assert.Equal("furion", httpRequestBuilder.Items[Constants.INTERNAL_AUTH_USERNAME_KEY]);
+        Assert.Equal("q1w2e3", httpRequestBuilder.Items[Constants.INTERNAL_AUTH_PASSWORD_KEY]);
+
         var httpRequestBuilder2 = new HttpRequestBuilder(HttpMethod.Get, new Uri("http://localhost"));
         httpRequestBuilder2.AddBasicAuthentication("furion", null);
         var base64Credentials2 = Convert.ToBase64String("furion:"u8.ToArray());
@@ -1547,9 +1552,11 @@ public class HttpRequestBuilderMethodsTests
         var httpRequestBuilder = new HttpRequestBuilder(HttpMethod.Get, new Uri("http://localhost"));
         httpRequestBuilder.AddDigestAuthentication("furion", "q1w2e3");
 
-        Assert.NotNull(httpRequestBuilder.AuthenticationHeader);
-        Assert.Equal("Digest furion|:|q1w2e3", httpRequestBuilder.AuthenticationHeader.ToString());
-        Assert.Equal("Digest", httpRequestBuilder.AuthenticationHeader.Scheme);
+        Assert.Null(httpRequestBuilder.AuthenticationHeader);
+        Assert.NotNull(httpRequestBuilder.Items);
+        Assert.Equal("Digest", httpRequestBuilder.Items[Constants.INTERNAL_AUTH_SCHEME_KEY]);
+        Assert.Equal("furion", httpRequestBuilder.Items[Constants.INTERNAL_AUTH_USERNAME_KEY]);
+        Assert.Equal("q1w2e3", httpRequestBuilder.Items[Constants.INTERNAL_AUTH_PASSWORD_KEY]);
     }
 
     [Fact]
@@ -2468,6 +2475,28 @@ public class HttpRequestBuilderMethodsTests
 
         Assert.NotNull(httpRequestBuilder.Headers);
         Assert.Equal("\"http://localhost\"", httpRequestBuilder.Headers["SOAPAction"].First());
+    }
+
+    [Fact]
+    public void WithData_Invalid_Parameters()
+    {
+        var httpRequestBuilder = new HttpRequestBuilder(HttpMethod.Get, new Uri("http://localhost"));
+        Assert.Throws<ArgumentNullException>(() => httpRequestBuilder.WithData(null!, null));
+        Assert.Throws<ArgumentException>(() => httpRequestBuilder.WithData(string.Empty, null));
+        Assert.Throws<ArgumentException>(() => httpRequestBuilder.WithData(" ", null));
+        Assert.Throws<ArgumentNullException>(() => httpRequestBuilder.WithData(null!));
+    }
+
+    [Fact]
+    public void WithData_ReturnOK()
+    {
+        var httpRequestBuilder = new HttpRequestBuilder(HttpMethod.Get, new Uri("http://localhost"));
+        Assert.Null(httpRequestBuilder.AccessTokenData);
+
+        httpRequestBuilder.WithData("username", "Furion");
+        Assert.NotNull(httpRequestBuilder.Items);
+        Assert.Single(httpRequestBuilder.Items);
+        Assert.Equal("Furion", httpRequestBuilder.Items["username"]);
     }
 
     [Fact]

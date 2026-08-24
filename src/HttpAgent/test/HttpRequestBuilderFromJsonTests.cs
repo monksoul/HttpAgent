@@ -235,9 +235,11 @@ public class HttpRequestBuilderFromJsonTests
             ""method"": ""GET"",
             ""auth"": {""type"": ""digest"", ""username"": ""user"", ""password"": ""secret""}
         }");
-        Assert.NotNull(builder.AuthenticationHeader);
-        Assert.Equal("Digest", builder.AuthenticationHeader!.Scheme);
-        Assert.Equal("user|:|secret", builder.AuthenticationHeader.Parameter);
+        Assert.Null(builder.AuthenticationHeader);
+        Assert.NotNull(builder.Items);
+        Assert.Equal("Digest", builder.Items[Constants.INTERNAL_AUTH_SCHEME_KEY]);
+        Assert.Equal("user", builder.Items[Constants.INTERNAL_AUTH_USERNAME_KEY]);
+        Assert.Equal("secret", builder.Items[Constants.INTERNAL_AUTH_PASSWORD_KEY]);
     }
 
     [Fact]

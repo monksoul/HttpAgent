@@ -15,6 +15,7 @@ public class DigestCredentialsTests
         Assert.Null(credentials.Realm);
         Assert.Null(credentials.Nonce);
         Assert.Null(credentials.Qop);
+        Assert.Null(credentials.Algorithm);
         Assert.Equal(0, credentials.Nc);
         Assert.Null(credentials.CNonce);
         Assert.Null(credentials.Opaque);
@@ -45,7 +46,7 @@ public class DigestCredentialsTests
     public void ExtractParameterValueFromHeader_ReturnOK()
     {
         const string wwwAuthenticateValue =
-            "Digest qop=\"auth\", realm=\"IP Camera(K7151)\", nonce=\"613134303a38303236313662363ae1b0b8bde54893eab8c0846d38665ab9\", stale=\"FALSE\"";
+            "Digest qop=\"auth\", realm=\"IP Camera(K7151)\", nonce=\"613134303a38303236313662363ae1b0b8bde54893eab8c0846d38665ab9\", stale=\"FALSE\", algorithm=MD5";
 
         Assert.Equal("IP Camera(K7151)",
             DigestCredentials.ExtractParameterValueFromHeader("realm", wwwAuthenticateValue));
@@ -53,6 +54,8 @@ public class DigestCredentialsTests
             DigestCredentials.ExtractParameterValueFromHeader("nonce", wwwAuthenticateValue));
         Assert.Equal("auth",
             DigestCredentials.ExtractParameterValueFromHeader("qop", wwwAuthenticateValue));
+        Assert.Equal("MD5",
+            DigestCredentials.ExtractParameterValueFromHeader("algorithm", wwwAuthenticateValue));
         Assert.Null(DigestCredentials.ExtractParameterValueFromHeader("opaque", wwwAuthenticateValue));
     }
 
@@ -70,6 +73,15 @@ public class DigestCredentialsTests
         Assert.Throws<ArgumentNullException>(() => DigestCredentials.Create("admin", "a123456789", null!));
         Assert.Throws<ArgumentException>(() => DigestCredentials.Create("admin", "a123456789", string.Empty));
         Assert.Throws<ArgumentException>(() => DigestCredentials.Create("admin", "a123456789", " "));
+
+        Assert.Throws<InvalidOperationException>(() =>
+            DigestCredentials.Create("admin", "a123456789", "realm=\"test\""));
+        Assert.Throws<InvalidOperationException>(() =>
+            DigestCredentials.Create("admin", "a123456789", "nonce=\"abc123\""));
+        Assert.Throws<InvalidOperationException>(() =>
+            DigestCredentials.Create("admin", "a123456789", "realm=\"test\", nonce=\"abc123\", algorithm=SHA-256"));
+        Assert.Throws<InvalidOperationException>(() =>
+            DigestCredentials.Create("admin", "a123456789", "realm=\"test\", nonce=\"abc123\", qop=\"auth-int\""));
     }
 
     [Fact]
@@ -86,9 +98,31 @@ public class DigestCredentialsTests
         Assert.Equal("IP Camera(K7151)", credentials.Realm);
         Assert.Equal("613134303a38303236313662363ae1b0b8bde54893eab8c0846d38665ab9", credentials.Nonce);
         Assert.Equal("auth", credentials.Qop);
+        Assert.Equal("MD5", credentials.Algorithm);
         Assert.Equal(1, credentials.Nc);
         Assert.NotNull(credentials.CNonce);
         Assert.Null(credentials.Opaque);
+
+        const string md5SessAuth =
+            "Digest realm=\"test\", nonce=\"abc123\", algorithm=MD5-sess, qop=\"auth\", opaque=\"xyz\"";
+        var md5SessCredentials = DigestCredentials.Create("admin", "pwd", md5SessAuth);
+        Assert.Equal("MD5-sess", md5SessCredentials.Algorithm);
+        Assert.Equal("xyz", md5SessCredentials.Opaque);
+
+        const string multiQopAuth =
+            "Digest realm=\"test\", nonce=\"abc123\", qop=\"auth,auth-int\"";
+        var multiQopCredentials = DigestCredentials.Create("admin", "pwd", multiQopAuth);
+        Assert.Equal("auth", multiQopCredentials.Qop);
+
+        const string noQopAuth =
+            "Digest realm=\"test\", nonce=\"abc123\"";
+        var noQopCredentials = DigestCredentials.Create("admin", "pwd", noQopAuth);
+        Assert.Null(noQopCredentials.Qop);
+
+        const string customNcAuth =
+            "Digest realm=\"test\", nonce=\"abc123\"";
+        var customNcCredentials = DigestCredentials.Create("admin", "pwd", customNcAuth, 5);
+        Assert.Equal(5, customNcCredentials.Nc);
     }
 
     [Fact]
@@ -98,9 +132,35 @@ public class DigestCredentialsTests
             "Digest qop=\"auth\", realm=\"IP Camera(K7151)\", nonce=\"613134303a38303236313662363ae1b0b8bde54893eab8c0846d38665ab9\", stale=\"FALSE\"";
 
         var credentials = DigestCredentials.Create("admin", "a123456789", wwwAuthenticateValue);
+        var authHeader = credentials.GenerateCredentials("/test", HttpMethod.Get);
         Assert.Contains(
             "username=\"admin\", realm=\"IP Camera(K7151)\", nonce=\"613134303a38303236313662363ae1b0b8bde54893eab8c0846d38665ab9\", uri=\"/test\", algorithm=MD5, qop=auth, nc=00000001",
-            credentials.GenerateCredentials("/test", HttpMethod.Get));
+            authHeader);
+        Assert.Contains("response=\"", authHeader);
+        Assert.DoesNotContain("opaque=", authHeader);
+
+        const string noQopAuth =
+            "Digest realm=\"test\", nonce=\"abc123\"";
+        var noQopCredentials = DigestCredentials.Create("admin", "pwd", noQopAuth);
+        var noQopHeader = noQopCredentials.GenerateCredentials("/test", HttpMethod.Get);
+        Assert.Contains("algorithm=MD5", noQopHeader);
+        Assert.DoesNotContain("qop=", noQopHeader);
+        Assert.DoesNotContain("nc=", noQopHeader);
+        Assert.DoesNotContain("cnonce=", noQopHeader);
+
+        const string md5SessAuth =
+            "Digest realm=\"test\", nonce=\"abc123\", algorithm=MD5-sess, qop=\"auth\"";
+        var md5SessCredentials = DigestCredentials.Create("admin", "pwd", md5SessAuth);
+        var md5SessHeader = md5SessCredentials.GenerateCredentials("/test", HttpMethod.Get);
+        Assert.Contains("algorithm=MD5-sess", md5SessHeader);
+        Assert.Contains("qop=auth", md5SessHeader);
+        Assert.Contains("nc=00000001", md5SessHeader);
+
+        const string customNcAuth =
+            "Digest realm=\"test\", nonce=\"abc123\", qop=\"auth\"";
+        var customNcCredentials = DigestCredentials.Create("admin", "pwd", customNcAuth, 10);
+        var customNcHeader = customNcCredentials.GenerateCredentials("/test", HttpMethod.Get);
+        Assert.Contains("nc=0000000a", customNcHeader);
     }
 
     [Fact]
@@ -110,7 +170,8 @@ public class DigestCredentialsTests
             DigestCredentials.GetDigestCredentials(null!, null!, null!, null!));
         Assert.Throws<ArgumentException>(() =>
             DigestCredentials.GetDigestCredentials(string.Empty, null!, null!, null!));
-        Assert.Throws<ArgumentException>(() => DigestCredentials.GetDigestCredentials(" ", null!, null!, null!));
+        Assert.Throws<ArgumentException>(() =>
+            DigestCredentials.GetDigestCredentials(" ", null!, null!, null!));
 
         Assert.Throws<ArgumentNullException>(() =>
             DigestCredentials.GetDigestCredentials("http://localhost:5000/test", null!, null!, null!));
@@ -141,9 +202,32 @@ public class DigestCredentialsTests
         app.MapGet("/test", async context =>
         {
             context.Response.StatusCode = 401;
-            // context.Response.Headers.WWWAuthenticate =
-            //     "Digest qop=\"auth\", realm=\"IP Camera(K7151)\", nonce=\"613134303a38303236313662363ae1b0b8bde54893eab8c0846d38665ab9\", stale=\"FALSE\"";
+            await context.Response.CompleteAsync();
+        });
 
+        await app.StartAsync(TestContext.Current.CancellationToken);
+
+        var ex = Assert.Throws<InvalidOperationException>(() => DigestCredentials.GetDigestCredentials(
+            $"http://localhost:{port}/test",
+            "admin", "a123456789", HttpMethod.Get));
+
+        Assert.Equal("Failed to obtain digest credentials.", ex.Message);
+
+        await app.StopAsync(TestContext.Current.CancellationToken);
+    }
+
+    [Fact]
+    public async Task GetDigestCredentials_BasicAuth_InvalidOperation()
+    {
+        var port = NetworkUtility.FindAvailableTcpPort();
+        var urls = new[] { "--urls", $"http://localhost:{port}" };
+        var builder = WebApplication.CreateBuilder(urls);
+        await using var app = builder.Build();
+
+        app.MapGet("/test", async context =>
+        {
+            context.Response.StatusCode = 401;
+            context.Response.Headers.WWWAuthenticate = "Basic realm=\"test\"";
             await context.Response.CompleteAsync();
         });
 

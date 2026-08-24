@@ -3848,7 +3848,7 @@
         </member>
         <member name="M:HttpAgent.HttpRequestBuilder.AddBasicAuthentication(System.String,System.String)">
             <summary>
-                设置 Basic 身份验证凭据请求授权标头
+                设置 Basic 身份认证凭据请求授权标头
             </summary>
             <param name="username">用户名</param>
             <param name="password">密码</param>
@@ -3859,7 +3859,7 @@
         </member>
         <member name="M:HttpAgent.HttpRequestBuilder.AddBearerAuthentication(System.String)">
             <summary>
-                设置 Bearer 身份验证凭据请求授权标头
+                设置 Bearer 身份认证凭据请求授权标头
             </summary>
             <param name="token">令牌</param>
             <returns>
@@ -3869,7 +3869,7 @@
         </member>
         <member name="M:HttpAgent.HttpRequestBuilder.AddBearerAuthentication(System.String,System.String)">
             <summary>
-                设置 Bearer 身份验证凭据请求授权标头
+                设置 Bearer 身份认证凭据请求授权标头
             </summary>
             <param name="headerName">自定义标头</param>
             <param name="token">令牌</param>
@@ -3880,7 +3880,7 @@
         </member>
         <member name="M:HttpAgent.HttpRequestBuilder.AddDigestAuthentication(System.String,System.String)">
             <summary>
-                设置 Digest 摘要身份验证凭据请求授权标头
+                设置 Digest 摘要身份认证凭据请求授权标头
             </summary>
             <remarks>建议先使用 <see cref="M:HttpAgent.DigestCredentials.GetDigestCredentials(System.String,System.String,System.String,System.Net.Http.HttpMethod)" /> 获取凭证并缓存，再直接设置 <c>Authorization</c> 标头，避免每次请求触发探测。</remarks>
             <param name="username">用户名</param>
@@ -3892,17 +3892,17 @@
         </member>
         <member name="M:HttpAgent.HttpRequestBuilder.AddAuthentication(System.String,System.String)">
             <summary>
-                设置身份验证凭据请求授权标头
+                设置身份认证凭据请求授权标头
             </summary>
-            <param name="scheme">身份验证的方案</param>
-            <param name="parameter">身份验证的凭证</param>
+            <param name="scheme">身份认证的方案</param>
+            <param name="parameter">身份认证的凭证</param>
             <returns>
                 <see cref="T:HttpAgent.HttpRequestBuilder" />
             </returns>
         </member>
         <member name="M:HttpAgent.HttpRequestBuilder.AddAuthentication(System.Net.Http.Headers.AuthenticationHeaderValue)">
             <summary>
-                设置身份验证凭据请求授权标头
+                设置身份认证凭据请求授权标头
             </summary>
             <param name="authenticationHeader">
                 <see cref="T:System.Net.Http.Headers.AuthenticationHeaderValue" />
@@ -4513,6 +4513,29 @@
             </returns>
             <exception cref="T:System.ArgumentException"></exception>
         </member>
+        <member name="M:HttpAgent.HttpRequestBuilder.WithData(System.String,System.Object)">
+            <summary>
+                设置自定义数据
+            </summary>
+            <remarks>支持多次调用。</remarks>
+            <param name="key">键</param>
+            <param name="value">值</param>
+            <returns>
+                <see cref="T:HttpAgent.HttpRequestBuilder" />
+            </returns>
+            <exception cref="T:System.ArgumentException"></exception>
+        </member>
+        <member name="M:HttpAgent.HttpRequestBuilder.WithData(System.Collections.Generic.IDictionary{System.String,System.Object})">
+            <summary>
+                批量设置自定义数据
+            </summary>
+            <remarks>支持多次调用。</remarks>
+            <param name="data">数据字典</param>
+            <returns>
+                <see cref="T:HttpAgent.HttpRequestBuilder" />
+            </returns>
+            <exception cref="T:System.ArgumentNullException"></exception>
+        </member>
         <member name="M:HttpAgent.HttpRequestBuilder.MergeHeaders(System.Collections.Generic.IDictionary{System.String,System.Collections.Generic.List{System.String}},System.Collections.Generic.IDictionary{System.String,System.Object},System.Boolean,System.Boolean)">
             <summary>
                 将一组标头合并到现有标头字典中
@@ -4783,9 +4806,9 @@
         </member>
         <member name="P:HttpAgent.HttpRequestBuilder.AuthenticationHeader">
             <summary>
-                身份验证凭据请求授权标头
+                身份认证凭据请求授权标头
             </summary>
-            <remarks>可为单次请求设置身份验证凭据请求授权标头。</remarks>
+            <remarks>可为单次请求设置身份认证凭据请求授权标头。</remarks>
         </member>
         <member name="P:HttpAgent.HttpRequestBuilder.Properties">
             <summary>
@@ -4882,6 +4905,11 @@
                 配额键
             </summary>
             <remarks>用于标识属于哪个配额组，例如接口路径。</remarks>
+        </member>
+        <member name="P:HttpAgent.HttpRequestBuilder.Items">
+            <summary>
+                自定义数据
+            </summary>
         </member>
         <member name="P:HttpAgent.HttpRequestBuilder.EnsureSuccessStatusCodeEnabled">
             <summary>
@@ -5958,7 +5986,7 @@
         </member>
         <member name="M:HttpAgent.HttpRequestBuilderConfigurator`1.AddBearerAuthentication(System.String)">
             <summary>
-                设置 Bearer 身份验证凭据请求授权标头
+                设置 Bearer 身份认证凭据请求授权标头
             </summary>
             <param name="token">令牌</param>
             <returns>
@@ -5967,7 +5995,7 @@
         </member>
         <member name="M:HttpAgent.HttpRequestBuilderConfigurator`1.AddBearerAuthentication(System.String,System.String)">
             <summary>
-                设置 Bearer 身份验证凭据请求授权标头
+                设置 Bearer 身份认证凭据请求授权标头
             </summary>
             <param name="headerName">自定义标头</param>
             <param name="token">令牌</param>
@@ -6417,37 +6445,37 @@
             <summary>
                 禁用请求分析工具键
             </summary>
-            <remarks>被用于从 <see cref="T:System.Net.Http.HttpRequestMessage" /> 的 <c>Options</c> 属性中读取。</remarks>
+            <remarks>用于从 <see cref="T:System.Net.Http.HttpRequestMessage" /> 的 <c>Options</c> 属性中读取。</remarks>
         </member>
         <member name="F:HttpAgent.Constants.PROFILER_PRINTED_KEY">
             <summary>
                 请求分析工具打印标识键
             </summary>
-            <remarks>解决重复打印问题。被用于从 <see cref="T:System.Net.Http.HttpRequestMessage" /> 的 <c>Options</c> 属性中读取。</remarks>
+            <remarks>解决重复打印问题。用于从 <see cref="T:System.Net.Http.HttpRequestMessage" /> 的 <c>Options</c> 属性中读取。</remarks>
         </member>
         <member name="F:HttpAgent.Constants.ENABLE_JSON_RESPONSE_WRAPPER_KEY">
             <summary>
                 启用 JSON 响应反序列化包装器键
             </summary>
-            <remarks>被用于从 <see cref="T:System.Net.Http.HttpRequestMessage" /> 的 <c>Options</c> 属性中读取。</remarks>
+            <remarks>用于从 <see cref="T:System.Net.Http.HttpRequestMessage" /> 的 <c>Options</c> 属性中读取。</remarks>
         </member>
         <member name="F:HttpAgent.Constants.ENABLE_JSON_RESPONSE_STRING_UNWRAP_KEY">
             <summary>
                 启用 JSON 响应内容字符串的解包处理（双重序列化）
             </summary>
-            <remarks>被用于从 <see cref="T:System.Net.Http.HttpRequestMessage" /> 的 <c>Options</c> 属性中读取。</remarks>
+            <remarks>用于从 <see cref="T:System.Net.Http.HttpRequestMessage" /> 的 <c>Options</c> 属性中读取。</remarks>
         </member>
         <member name="F:HttpAgent.Constants.DECLARATIVE_METHOD_KEY">
             <summary>
                 HTTP 声明式请求方法签名键
             </summary>
-            <remarks>被用于从 <see cref="T:System.Net.Http.HttpRequestMessage" /> 的 <c>Options</c> 属性中读取。</remarks>
+            <remarks>用于从 <see cref="T:System.Net.Http.HttpRequestMessage" /> 的 <c>Options</c> 属性中读取。</remarks>
         </member>
         <member name="F:HttpAgent.Constants.HTTP_CLIENT_NAME">
             <summary>
                 HTTP 请求 <see cref="T:System.Net.Http.HttpClient" /> 实例的配置名称键
             </summary>
-            <remarks>被用于从 <see cref="T:System.Net.Http.HttpRequestMessage" /> 的 <c>Options</c> 属性中读取。</remarks>
+            <remarks>用于从 <see cref="T:System.Net.Http.HttpRequestMessage" /> 的 <c>Options</c> 属性中读取。</remarks>
         </member>
         <member name="F:HttpAgent.Constants.REFERER_HEADER_BASE_ADDRESS_TEMPLATE">
             <summary>
@@ -6458,26 +6486,26 @@
             <summary>
                 请求管道上下文中请求分析工具的键
             </summary>
-            <remarks>被用于在 <see cref="P:HttpAgent.HttpRequestPipelineContext.Items" /> 中存储或获取 <see cref="T:HttpAgent.HttpRemoteAnalyzer" /> 实例。</remarks>
+            <remarks>用于在 <see cref="P:HttpAgent.HttpRequestPipelineContext.Items" /> 中存储或获取 <see cref="T:HttpAgent.HttpRemoteAnalyzer" /> 实例。</remarks>
         </member>
         <member name="F:HttpAgent.Constants.REQUEST_EVENT_HANDLER_KEY">
             <summary>
                 请求管道上下文中请求事件处理程序的键
             </summary>
-            <remarks>被用于在 <see cref="P:HttpAgent.HttpRequestPipelineContext.Items" /> 中存储或获取 <see cref="T:HttpAgent.IHttpRequestEventHandler" /> 实例。</remarks>
+            <remarks>用于在 <see cref="P:HttpAgent.HttpRequestPipelineContext.Items" /> 中存储或获取 <see cref="T:HttpAgent.IHttpRequestEventHandler" /> 实例。</remarks>
         </member>
         <member name="F:HttpAgent.Constants.HTTP_COMPLETION_OPTION_KEY">
             <summary>
                 请求 <see cref="T:System.Net.Http.HttpCompletionOption" /> 选项键
             </summary>
-            <remarks>被用于从 <see cref="T:System.Net.Http.HttpRequestMessage" /> 的 <c>Options</c> 属性中读取。</remarks>
+            <remarks>用于从 <see cref="T:System.Net.Http.HttpRequestMessage" /> 的 <c>Options</c> 属性中读取。</remarks>
         </member>
         <member name="F:HttpAgent.Constants.ETAG_CACHED_KEY">
             <summary>
                 ETag 响应缓存标识键
             </summary>
             <remarks>
-                被用于标记 <see cref="T:System.Net.Http.HttpResponseMessage" /> 是否从 ETag 缓存中重建。被用于从 <see cref="T:System.Net.Http.HttpResponseMessage" /> 的
+                用于标记 <see cref="T:System.Net.Http.HttpResponseMessage" /> 是否从 ETag 缓存中重建。用于从 <see cref="T:System.Net.Http.HttpResponseMessage" /> 的
                 <c>Options</c> 属性中读取。
             </remarks>
         </member>
@@ -6485,13 +6513,31 @@
             <summary>
                 cURL 命令字符串键
             </summary>
-            <remarks>被用于从 <see cref="T:System.Net.Http.HttpRequestMessage" /> 的 <c>Options</c> 属性中读取。</remarks>
+            <remarks>用于从 <see cref="T:System.Net.Http.HttpRequestMessage" /> 的 <c>Options</c> 属性中读取。</remarks>
         </member>
         <member name="F:HttpAgent.Constants.JSON_COMMAND_KEY">
             <summary>
                 JSON 命令字符串键
             </summary>
-            <remarks>被用于从 <see cref="T:System.Net.Http.HttpRequestMessage" /> 的 <c>Options</c> 属性中读取。</remarks>
+            <remarks>用于从 <see cref="T:System.Net.Http.HttpRequestMessage" /> 的 <c>Options</c> 属性中读取。</remarks>
+        </member>
+        <member name="F:HttpAgent.Constants.INTERNAL_AUTH_SCHEME_KEY">
+            <summary>
+                内部身份认证方案
+            </summary>
+            <remarks>用于在 <see cref="P:HttpAgent.HttpRequestBuilder.Items" /> 中暂存认证方案，供内部组件切换认证方案时使用。</remarks>
+        </member>
+        <member name="F:HttpAgent.Constants.INTERNAL_AUTH_USERNAME_KEY">
+            <summary>
+                内部身份认证用户名键
+            </summary>
+            <remarks>用于在 <see cref="P:HttpAgent.HttpRequestBuilder.Items" /> 中暂存用户名，供内部组件切换认证方案时使用。</remarks>
+        </member>
+        <member name="F:HttpAgent.Constants.INTERNAL_AUTH_PASSWORD_KEY">
+            <summary>
+                内部身份认证密码键
+            </summary>
+            <remarks>用于在 <see cref="P:HttpAgent.HttpRequestBuilder.Items" /> 中暂存密码，供内部组件切换认证方案时使用。</remarks>
         </member>
         <member name="T:HttpAgent.FileExistsBehavior">
             <summary>
@@ -7008,6 +7054,27 @@
             <inheritdoc />
         </member>
         <member name="M:HttpAgent.XmlObjectContentConverter`1.ReadAsync(HttpAgent.HttpContentConverterContext,System.Threading.CancellationToken)">
+            <inheritdoc />
+        </member>
+        <member name="T:HttpAgent.Core.Converters.Json.EnumJsonConverter">
+            <summary>
+                枚举 JSON 序列化转换器
+            </summary>
+            <remarks>支持将 JSON 数字、字符串数字（如 "1"）或枚举名称（忽略大小写）反序列化为枚举。</remarks>
+        </member>
+        <member name="P:HttpAgent.Core.Converters.Json.EnumJsonConverter.WriteAsString">
+            <summary>
+                控制序列化时是否将枚举输出为字符串（枚举名称）
+            </summary>
+            <remarks>默认值为：<c>false</c>。</remarks>
+        </member>
+        <member name="M:HttpAgent.Core.Converters.Json.EnumJsonConverter.CanConvert(System.Type)">
+            <inheritdoc />
+        </member>
+        <member name="M:HttpAgent.Core.Converters.Json.EnumJsonConverter.Read(System.Text.Json.Utf8JsonReader@,System.Type,System.Text.Json.JsonSerializerOptions)">
+            <inheritdoc />
+        </member>
+        <member name="M:HttpAgent.Core.Converters.Json.EnumJsonConverter.Write(System.Text.Json.Utf8JsonWriter,System.Object,System.Text.Json.JsonSerializerOptions)">
             <inheritdoc />
         </member>
         <member name="T:HttpAgent.Core.Converters.Json.FlexibleDateTimeConverter">
@@ -10811,6 +10878,12 @@
             </summary>
             <remarks>服务器通过 <c>WWW-Authenticate</c> 响应标头返回。</remarks>
         </member>
+        <member name="P:HttpAgent.DigestCredentials.Algorithm">
+            <summary>
+                摘要算法
+            </summary>
+            <remarks>支持 <c>MD5</c> 和 <c>MD5-sess</c>。</remarks>
+        </member>
         <member name="P:HttpAgent.DigestCredentials.Nc">
             <summary>
                 非一次性计数器
@@ -10825,7 +10898,7 @@
             <summary>
                 服务器提供的不透明数据
             </summary>
-            <remarks>服务器通过 <c>WWW-Authenticate</c> 响应标头返回，客户端需原样回去。</remarks>
+            <remarks>服务器通过 <c>WWW-Authenticate</c> 响应标头返回，客户端需原样返回。</remarks>
         </member>
         <member name="M:HttpAgent.DigestCredentials.GetDigestCredentials(System.String,System.String,System.String,System.Net.Http.HttpMethod)">
             <summary>
@@ -10844,16 +10917,19 @@
             <exception cref="T:System.ArgumentNullException"></exception>
             <exception cref="T:System.InvalidOperationException"></exception>
         </member>
-        <member name="M:HttpAgent.DigestCredentials.Create(System.String,System.String,System.String)">
+        <member name="M:HttpAgent.DigestCredentials.Create(System.String,System.String,System.String,System.Int32)">
             <summary>
                 创建 <see cref="T:HttpAgent.DigestCredentials" /> 实例
             </summary>
             <param name="username">用户名</param>
             <param name="password">密码</param>
             <param name="wwwAuthenticateValue">服务器响应标头 <c>WWW-Authenticate</c> 的值</param>
+            <param name="nc">非一次性计数器；默认值为：1</param>
             <returns>
                 <see cref="T:HttpAgent.DigestCredentials" />
             </returns>
+            <exception cref="T:System.ArgumentException"></exception>
+            <exception cref="T:System.InvalidOperationException"></exception>
         </member>
         <member name="M:HttpAgent.DigestCredentials.GenerateCredentials(System.String,System.Net.Http.HttpMethod)">
             <summary>
@@ -10866,7 +10942,8 @@
             <returns>
                 <see cref="T:System.String" />
             </returns>
-            <exception cref="T:System.InvalidOperationException"></exception>
+            <exception cref="T:System.ArgumentException"></exception>
+            <exception cref="T:System.ArgumentNullException"></exception>
         </member>
         <member name="M:HttpAgent.DigestCredentials.ExtractParameterValueFromHeader(System.String,System.String)">
             <summary>
@@ -10877,6 +10954,7 @@
             <returns>
                 <see cref="T:System.String" />
             </returns>
+            <exception cref="T:System.ArgumentException"></exception>
         </member>
         <member name="M:HttpAgent.DigestCredentials.GenerateMd5Hash(System.String)">
             <summary>
@@ -10886,6 +10964,7 @@
             <returns>
                 <see cref="T:System.String" />
             </returns>
+            <exception cref="T:System.ArgumentNullException"></exception>
         </member>
         <member name="T:HttpAgent.FileTransferProgress">
             <summary>
@@ -14839,7 +14918,12 @@
             <param name="interfaceType">实际被代理的接口类型</param>
             <exception cref="T:System.ArgumentNullException">被调用方法</exception>
         </member>
-        <member name="P:HttInterfaceType">
+        <member name="P:HttpAgent.HttpDeclarativeMetadata.Method">
+            <summary>
+                被调用方法
+            </summary>
+        </member>
+        <member name="P:HttpAgent.HttpDeclarativeMetadata.InterfaceType">
             <summary>
                 实际被代理的接口类型
             </summary>
@@ -15808,12 +15892,12 @@
         <member name="M:HttpAgent.StatusCodePipelineHandler.StatusCodeRangeRegex">
             <remarks>
             Pattern:<br/>
-            <code>^\d+[-~]\d+$</code><br/>
+            <code>^\\d+[-~]\\d+$</code><br/>
             Explanation:<br/>
             <code>
             ○ Match if at the beginning of the string.<br/>
             ○ Match a Unicode digit atomically at least once.<br/>
-            ○ Match a character in the set [\-~].<br/>
+            ○ Match a character in the set [-~].<br/>
             ○ Match a Unicode digit atomically at least once.<br/>
             ○ Match if at the end of the string or if before an ending newline.<br/>
             </code>
@@ -15822,7 +15906,7 @@
         <member name="M:HttpAgent.StatusCodePipelineHandler.StatusCodeCompareRegex">
             <remarks>
             Pattern:<br/>
-            <code>^([&lt;&gt;]=?|=|&gt;|&lt;)(\d+)$</code><br/>
+            <code>^([&lt;&gt;]=?|=|&gt;|&lt;)(\\d+)$</code><br/>
             Explanation:<br/>
             <code>
             ○ Match if at the beginning of the string.<br/>
@@ -19438,8 +19522,6 @@
             </param>
             <param name="configure">
                 自定义配置委托；可直接传入 <c>HttpRequestBuilder.Setup</c>（或 <c>HttpBuilder.Setup</c>）的链式配置结果，替代 <![CDATA[builder => builder]]> 写法
-            </param>
-            <p�置委托；可直接传入 <c>HttpRequestBuilder.Setup</c>（或 <c>HttpBuilder.Setup</c>）的链式配置结果，替代 <![CDATA[builder => builder]]> 写法
             </param>
             <param name="cancellationToken">
                 <see cref="T:System.Threading.CancellationToken" />
@@ -23487,13 +23569,7 @@
         </member>
     </members>
 </doc>
-="T:HttpAgent.HttpRemoteBuilder" />
-            </param>
-            <returns>
-                <see cref="T:HttpAgent.IHttpRemoteBuilder" />
-            </returns>
-        </member>
-        <member name="M:Microsoft.Extensions.DependencyInjection.HttpRemoteServiceCollectionExtensions.UseHttpRemoteClient(System.IServiceProvider)">
+mber name="M:Microsoft.Extensions.DependencyInjection.HttpRemoteServiceCollectionExtensions.UseHttpRemoteClient(System.IServiceProvider)">
             <summary>
                 将应用程序的主 <see cref="T:System.IServiceProvider" /> 注入到 <see cref="T:HttpAgent.HttpRemoteClient" />，使其优先使用该容器解析
                 <see cref="T:HttpAgent.IHttpRemoteService" /> 服务
@@ -23512,7 +23588,9 @@
         </member>
     </members>
 </doc>
-" /> 的注册。</param>
+�致对象生命周期异常。</para>
+            </remarks>
+            <param name="serviceProvider">应用程序的根服务提供器，必须已完成 <see cref="T:HttpAgent.IHttpRemoteService" /> 的注册。</param>
             <returns>
                 <see cref="T:System.IServiceProvider" />
             </returns>

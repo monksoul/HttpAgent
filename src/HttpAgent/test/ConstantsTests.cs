@@ -90,4 +90,16 @@ public class ConstantsTests
     [Fact]
     public void JSON_COMMAND_KEY() =>
         Assert.Equal("JSON_COMMAND", Constants.JSON_COMMAND_KEY);
+
+    [Fact]
+    public void INTERNAL_AUTH_SCHEME_KEY() =>
+        Assert.Equal("__INTERNAL_AUTH_SCHEME__", Constants.INTERNAL_AUTH_SCHEME_KEY);
+
+    [Fact]
+    public void INTERNAL_AUTH_USERNAME_KEY() =>
+        Assert.Equal("__INTERNAL_AUTH_USERNAME__", Constants.INTERNAL_AUTH_USERNAME_KEY);
+
+    [Fact]
+    public void INTERNAL_AUTH_PASSWORD_KEY() =>
+        Assert.Equal("__INTERNAL_AUTH_PASSWORD__", Constants.INTERNAL_AUTH_PASSWORD_KEY);
 }

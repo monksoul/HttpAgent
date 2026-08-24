@@ -1431,6 +1431,68 @@ public class HttpRemoteServiceTests
     }
 
     [Fact]
+    public async Task SendAsync_WithEnumConverter_ReturnOK()
+    {
+        var port = NetworkUtility.FindAvailableTcpPort();
+        var urls = new[] { "--urls", $"http://localhost:{port}" };
+        var builder = WebApplication.CreateBuilder(urls);
+        builder.Services.AddHttpRemote();
+
+        await using var app = builder.Build();
+
+        app.MapGet("/enum-number", async httpContext =>
+        {
+            httpContext.Response.ContentType = "application/json";
+            await httpContext.Response.WriteAsync("""{"Day":1}""");
+        });
+
+        app.MapGet("/enum-string-number", async httpContext =>
+        {
+            httpContext.Response.ContentType = "application/json";
+            await httpContext.Response.WriteAsync("""{"Day":"1"}""");
+        });
+
+        app.MapGet("/enum-name", async httpContext =>
+        {
+            httpContext.Response.ContentType = "application/json";
+            await httpContext.Response.WriteAsync("""{"Day":"Monday"}""");
+        });
+
+        app.MapGet("/enum-name-lower", async httpContext =>
+        {
+            httpContext.Response.ContentType = "application/json";
+            await httpContext.Response.WriteAsync("""{"Day":"monday"}""");
+        });
+
+        await app.StartAsync(TestContext.Current.CancellationToken);
+
+        var httpRemoteService = app.Services.GetRequiredService<IHttpRemoteService>();
+
+        var result1 = await httpRemoteService.SendAsync<EnumTestClass>(
+            HttpRequestBuilder.Get($"http://localhost:{port}/enum-number"), TestContext.Current.CancellationToken);
+        Assert.NotNull(result1?.Result);
+        Assert.Equal(DayOfWeek.Monday, result1.Result.Day);
+
+        var result2 = await httpRemoteService.SendAsync<EnumTestClass>(
+            HttpRequestBuilder.Get($"http://localhost:{port}/enum-string-number"),
+            TestContext.Current.CancellationToken);
+        Assert.NotNull(result2?.Result);
+        Assert.Equal(DayOfWeek.Monday, result2.Result.Day);
+
+        var result3 = await httpRemoteService.SendAsync<EnumTestClass>(
+            HttpRequestBuilder.Get($"http://localhost:{port}/enum-name"), TestContext.Current.CancellationToken);
+        Assert.NotNull(result3?.Result);
+        Assert.Equal(DayOfWeek.Monday, result3.Result.Day);
+
+        var result4 = await httpRemoteService.SendAsync<EnumTestClass>(
+            HttpRequestBuilder.Get($"http://localhost:{port}/enum-name-lower"), TestContext.Current.CancellationToken);
+        Assert.NotNull(result4?.Result);
+        Assert.Equal(DayOfWeek.Monday, result4.Result.Day);
+
+        await app.StopAsync(TestContext.Current.CancellationToken);
+    }
+
+    [Fact]
     public async Task SendAsync_WithResponseAsserts_ReturnOK()
     {
         var port = NetworkUtility.FindAvailableTcpPort();
@@ -2115,4 +2177,9 @@ public class UnixEpochDateClass
 public class ScientificNotationClass
 {
     public long Timestamp { get; set; }
+}
+
+public class EnumTestClass
+{
+    public DayOfWeek Day { get; set; }
 }

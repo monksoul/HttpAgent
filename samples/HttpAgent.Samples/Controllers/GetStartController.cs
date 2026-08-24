@@ -366,15 +366,15 @@ public class GetStartController(
     [HttpGet]
     public async Task Authentication()
     {
-        // 添加 Bearer 身份验证
+        // 添加 Bearer 身份认证
         await httpRemoteService.SendAsync(HttpRequestBuilder.Get("https://furion.net")
             .AddBearerAuthentication("your token"));
 
-        // 添加 Basic 身份验证
+        // 添加 Basic 身份认证
         await httpRemoteService.SendAsync(HttpRequestBuilder.Get("https://furion.net")
             .AddBasicAuthentication("username", "password"));
 
-        // 添加自定义 Schema 身份验证
+        // 添加自定义 Schema 身份认证
         await httpRemoteService.SendAsync(HttpRequestBuilder.Get("https://furion.net")
             .AddAuthentication(new AuthenticationHeaderValue("X-Token", "your token")));
     }

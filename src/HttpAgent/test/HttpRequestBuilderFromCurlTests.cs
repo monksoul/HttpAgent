@@ -154,16 +154,22 @@ public class HttpRequestBuilderFromCurlTests
     public void FromCurl_DigestAuth_ReturnOK()
     {
         var builder = HttpRequestBuilder.FromCurl("curl -u user:pass --digest http://example.com");
-        Assert.NotNull(builder.AuthenticationHeader);
-        Assert.Equal("Digest", builder.AuthenticationHeader.Scheme);
-        Assert.Equal("user|:|pass", builder.AuthenticationHeader.Parameter);
+        Assert.Null(builder.AuthenticationHeader);
+        Assert.NotNull(builder.Items);
+        Assert.Equal("Digest", builder.Items[Constants.INTERNAL_AUTH_SCHEME_KEY]);
+        Assert.Equal("user", builder.Items[Constants.INTERNAL_AUTH_USERNAME_KEY]);
+        Assert.Equal("pass", builder.Items[Constants.INTERNAL_AUTH_PASSWORD_KEY]);
     }
 
     [Fact]
     public void FromCurl_BasicToDigestSwitch_ReturnOK()
     {
         var builder = HttpRequestBuilder.FromCurl("curl -u user:pass --digest http://example.com");
-        Assert.Equal("Digest", builder.AuthenticationHeader?.Scheme);
+        Assert.Null(builder.AuthenticationHeader);
+        Assert.NotNull(builder.Items);
+        Assert.Equal("Digest", builder.Items[Constants.INTERNAL_AUTH_SCHEME_KEY]);
+        Assert.Equal("user", builder.Items[Constants.INTERNAL_AUTH_USERNAME_KEY]);
+        Assert.Equal("pass", builder.Items[Constants.INTERNAL_AUTH_PASSWORD_KEY]);
     }
 
     [Fact]
