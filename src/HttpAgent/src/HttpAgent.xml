@@ -7060,13 +7060,16 @@
             <summary>
                 枚举 JSON 序列化转换器
             </summary>
-            <remarks>支持将 JSON 数字、字符串数字（如 "1"）或枚举名称（忽略大小写）反序列化为枚举。</remarks>
+            <remarks>支持将 JSON 数字、字符串数字或枚举名称反序列化为枚举，并支持可空枚举。</remarks>
         </member>
         <member name="P:HttpAgent.Core.Converters.Json.EnumJsonConverter.WriteAsString">
             <summary>
-                控制序列化时是否将枚举输出为字符串（枚举名称）
+                控制序列化时是否将枚举输出为枚举名称
             </summary>
             <remarks>默认值为：<c>false</c>。</remarks>
+        </member>
+        <member name="P:HttpAgent.Core.Converters.Json.EnumJsonConverter.HandleNull">
+            <inheritdoc />
         </member>
         <member name="M:HttpAgent.Core.Converters.Json.EnumJsonConverter.CanConvert(System.Type)">
             <inheritdoc />
@@ -23569,7 +23572,16 @@
         </member>
     </members>
 </doc>
-mber name="M:Microsoft.Extensions.DependencyInjection.HttpRemoteServiceCollectionExtensions.UseHttpRemoteClient(System.IServiceProvider)">
+    <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection" />
+            </param>
+            <param name="httpRemoteBuilder">
+                <see cref="T:HttpAgent.HttpRemoteBuilder" />
+            </param>
+            <returns>
+                <see cref="T:HttpAgent.IHttpRemoteBuilder" />
+            </returns>
+        </member>
+        <member name="M:Microsoft.Extensions.DependencyInjection.HttpRemoteServiceCollectionExtensions.UseHttpRemoteClient(System.IServiceProvider)">
             <summary>
                 将应用程序的主 <see cref="T:System.IServiceProvider" /> 注入到 <see cref="T:HttpAgent.HttpRemoteClient" />，使其优先使用该容器解析
                 <see cref="T:HttpAgent.IHttpRemoteService" /> 服务
@@ -23580,15 +23592,6 @@ mber name="M:Microsoft.Extensions.DependencyInjection.HttpRemoteServiceCollectio
                     <see cref="M:HttpAgent.HttpRemoteClient.Dispose" /> 不会释放它。
                 </para>
                 <para>注意：请确保使用的是根容器（Root ServiceProvider），使用作用域容器可能导致对象生命周期异常。</para>
-            </remarks>
-            <param name="serviceProvider">应用程序的根服务提供器，必须已完成 <see cref="T:HttpAgent.IHttpRemoteService" /> 的注册。</param>
-            <returns>
-                <see cref="T:System.IServiceProvider" />
-            </returns>
-        </member>
-    </members>
-</doc>
-�致对象生命周期异常。</para>
             </remarks>
             <param name="serviceProvider">应用程序的根服务提供器，必须已完成 <see cref="T:HttpAgent.IHttpRemoteService" /> 的注册。</param>
             <returns>
