@@ -19,14 +19,14 @@ public class HttpAccessTokenContextTests
         var tokenContext = new HttpAccessTokenContext(null, new HttpAccessTokenProvider());
         Assert.NotNull(tokenContext.HttpClientName);
         Assert.Equal(string.Empty, tokenContext.HttpClientName);
-        Assert.NotNull(tokenContext.HttpAccessTokenProvider);
+        Assert.NotNull(tokenContext.AccessTokenProvider);
         Assert.NotNull(tokenContext.Items);
         Assert.Empty(tokenContext.Items);
 
         var tokenContext2 = new HttpAccessTokenContext("github", new HttpAccessTokenProvider());
         Assert.NotNull(tokenContext2.HttpClientName);
         Assert.Equal("github", tokenContext2.HttpClientName);
-        Assert.NotNull(tokenContext2.HttpAccessTokenProvider);
+        Assert.NotNull(tokenContext2.AccessTokenProvider);
     }
 
     private sealed class HttpAccessTokenProvider : IHttpAccessTokenProvider
