@@ -6,13 +6,6 @@ namespace HttpAgent.Tests;
 
 public class JsonHeadersExtractorTests
 {
-    private static HttpRequestBuilder CreateBuilder() =>
-        (HttpRequestBuilder)typeof(HttpRequestBuilder).GetConstructor(
-            BindingFlags.NonPublic | BindingFlags.Instance, null, Type.EmptyTypes, null)!.Invoke(null);
-
-    private static HttpJsonParsingContext CreateContext(string json) =>
-        new(JsonNode.Parse(json)!.AsObject());
-
     [Fact]
     public void PropertyName_ReturnOK()
     {
@@ -30,4 +23,11 @@ public class JsonHeadersExtractorTests
         Assert.NotNull(builder.Headers);
         Assert.Equal("application/json", builder.Headers!["Accept"][0]);
     }
+
+    private static HttpRequestBuilder CreateBuilder() =>
+        (HttpRequestBuilder)typeof(HttpRequestBuilder).GetConstructor(
+            BindingFlags.NonPublic | BindingFlags.Instance, null, Type.EmptyTypes, null)!.Invoke(null);
+
+    private static HttpJsonParsingContext CreateContext(string json) =>
+        new(JsonNode.Parse(json)!.AsObject());
 }

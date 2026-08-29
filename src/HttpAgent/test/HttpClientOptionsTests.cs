@@ -14,8 +14,8 @@ public class HttpClientOptionsTests
         Assert.Null(httpClientOptions.JsonSerializerOptions);
         Assert.Null(httpClientOptions.JsonResponseWrapper);
         Assert.Null(httpClientOptions.UseJsonResponseWrapper);
-        Assert.Null(httpClientOptions.HttpAccessTokenProvider);
-        Assert.Null(httpClientOptions.HttpRequestEventHandler);
+        Assert.Null(httpClientOptions.AccessTokenProvider);
+        Assert.Null(httpClientOptions.RequestEventHandler);
         Assert.Null(httpClientOptions.QuotaLimits);
     }
 }

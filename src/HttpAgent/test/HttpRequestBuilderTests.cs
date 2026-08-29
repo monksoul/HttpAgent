@@ -871,7 +871,7 @@ public class HttpRequestBuilderTests
         using var serviceProvider = services.BuildServiceProvider();
         var httpRemoteOptions = new HttpRemoteOptions
         {
-            Configuration = configuration, HttpRequestBuilderConfigurator = new HttpRequestBuilderConfigurator()
+            Configuration = configuration, RequestBuilderConfigurator = new HttpRequestBuilderConfigurator()
         };
 
         var httpRequestMessage =

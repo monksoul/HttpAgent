@@ -64,7 +64,7 @@ public static class NetworkUtility
     ///     检查指定端口是否正在使用
     /// </summary>
     /// <remarks>如果端口正在使用则返回 <c>true</c>，否则返回 <c>false</c>。</remarks>
-    /// <param name="port">要检查的端口号。</param>
+    /// <param name="port">要检查的端口号</param>
     /// <returns>
     ///     <see cref="bool" />
     /// </returns>

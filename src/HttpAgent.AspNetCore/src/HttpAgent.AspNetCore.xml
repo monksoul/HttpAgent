@@ -67,7 +67,7 @@
                 <inheritdoc cref="T:HttpAgent.HttpContextForwardBuilder" />
             </summary>
             <param name="httpMethod">转发方式</param>
-            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址。</param>
+            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址</param>
             <exception cref="T:System.ArgumentNullException"></exception>
         </member>
         <member name="P:HttpAgent.HttpContextForwardBuilder.RequestUri">
@@ -342,7 +342,7 @@
             <param name="httpContext">
                 <see cref="T:Microsoft.AspNetCore.Http.HttpContext" />
             </param>
-            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址。</param>
+            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址</param>
             <param name="configure">自定义配置委托</param>
             <param name="completionOption">
                 <see cref="T:System.Net.Http.HttpCompletionOption" />
@@ -362,7 +362,7 @@
                 <see cref="T:Microsoft.AspNetCore.Http.HttpContext" />
             </param>
             <param name="httpMethod">转发方式</param>
-            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址。</param>
+            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址</param>
             <param name="configure">自定义配置委托</param>
             <param name="completionOption">
                 <see cref="T:System.Net.Http.HttpCompletionOption" />
@@ -381,7 +381,7 @@
             <param name="httpContext">
                 <see cref="T:Microsoft.AspNetCore.Http.HttpContext" />
             </param>
-            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址。</param>
+            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址</param>
             <param name="configure">自定义配置委托</param>
             <param name="completionOption">
                 <see cref="T:System.Net.Http.HttpCompletionOption" />
@@ -401,7 +401,7 @@
                 <see cref="T:Microsoft.AspNetCore.Http.HttpContext" />
             </param>
             <param name="httpMethod">转发方式</param>
-            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址。</param>
+            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址</param>
             <param name="configure">自定义配置委托</param>
             <param name="completionOption">
                 <see cref="T:System.Net.Http.HttpCompletionOption" />
@@ -420,7 +420,7 @@
             <param name="httpContext">
                 <see cref="T:Microsoft.AspNetCore.Http.HttpContext" />
             </param>
-            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址。</param>
+            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址</param>
             <param name="configure">自定义配置委托</param>
             <param name="completionOption">
                 <see cref="T:System.Net.Http.HttpCompletionOption" />
@@ -440,7 +440,7 @@
                 <see cref="T:Microsoft.AspNetCore.Http.HttpContext" />
             </param>
             <param name="httpMethod">转发方式</param>
-            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址。</param>
+            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址</param>
             <param name="configure">自定义配置委托</param>
             <param name="completionOption">
                 <see cref="T:System.Net.Http.HttpCompletionOption" />
@@ -459,7 +459,7 @@
             <param name="httpContext">
                 <see cref="T:Microsoft.AspNetCore.Http.HttpContext" />
             </param>
-            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址。</param>
+            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址</param>
             <param name="configure">自定义配置委托</param>
             <param name="completionOption">
                 <see cref="T:System.Net.Http.HttpCompletionOption" />
@@ -479,7 +479,7 @@
                 <see cref="T:Microsoft.AspNetCore.Http.HttpContext" />
             </param>
             <param name="httpMethod">转发方式</param>
-            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址。</param>
+            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址</param>
             <param name="configure">自定义配置委托</param>
             <param name="completionOption">
                 <see cref="T:System.Net.Http.HttpCompletionOption" />
@@ -498,7 +498,7 @@
             <param name="httpContext">
                 <see cref="T:Microsoft.AspNetCore.Http.HttpContext" />
             </param>
-            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址。</param>
+            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址</param>
             <param name="configure">自定义配置委托</param>
             <param name="completionOption">
                 <see cref="T:System.Net.Http.HttpCompletionOption" />
@@ -519,7 +519,7 @@
                 <see cref="T:Microsoft.AspNetCore.Http.HttpContext" />
             </param>
             <param name="httpMethod">转发方式</param>
-            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址。</param>
+            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址</param>
             <param name="configure">自定义配置委托</param>
             <param name="completionOption">
                 <see cref="T:System.Net.Http.HttpCompletionOption" />
@@ -539,7 +539,7 @@
             <param name="httpContext">
                 <see cref="T:Microsoft.AspNetCore.Http.HttpContext" />
             </param>
-            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址。</param>
+            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址</param>
             <param name="configure">自定义配置委托</param>
             <param name="completionOption">
                 <see cref="T:System.Net.Http.HttpCompletionOption" />
@@ -560,7 +560,7 @@
                 <see cref="T:Microsoft.AspNetCore.Http.HttpContext" />
             </param>
             <param name="httpMethod">转发方式</param>
-            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址。</param>
+            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址</param>
             <param name="configure">自定义配置委托</param>
             <param name="completionOption">
                 <see cref="T:System.Net.Http.HttpCompletionOption" />
@@ -580,7 +580,7 @@
             <param name="httpContext">
                 <see cref="T:Microsoft.AspNetCore.Http.HttpContext" />
             </param>
-            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址。</param>
+            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址</param>
             <param name="configure">自定义配置委托</param>
             <param name="completionOption">
                 <see cref="T:System.Net.Http.HttpCompletionOption" />
@@ -601,7 +601,7 @@
                 <see cref="T:Microsoft.AspNetCore.Http.HttpContext" />
             </param>
             <param name="httpMethod">转发方式</param>
-            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址。</param>
+            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址</param>
             <param name="configure">自定义配置委托</param>
             <param name="completionOption">
                 <see cref="T:System.Net.Http.HttpCompletionOption" />
@@ -621,7 +621,7 @@
             <param name="httpContext">
                 <see cref="T:Microsoft.AspNetCore.Http.HttpContext" />
             </param>
-            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址。</param>
+            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址</param>
             <param name="configure">自定义配置委托</param>
             <param name="completionOption">
                 <see cref="T:System.Net.Http.HttpCompletionOption" />
@@ -642,7 +642,7 @@
                 <see cref="T:Microsoft.AspNetCore.Http.HttpContext" />
             </param>
             <param name="httpMethod">转发方式</param>
-            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址。</param>
+            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址</param>
             <param name="configure">自定义配置委托</param>
             <param name="completionOption">
                 <see cref="T:System.Net.Http.HttpCompletionOption" />
@@ -690,7 +690,7 @@
             <param name="httpContext">
                 <see cref="T:Microsoft.AspNetCore.Http.HttpContext" />
             </param>
-            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址。</param>
+            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址</param>
             <param name="configure">自定义配置委托</param>
             <param name="completionOption">
                 <see cref="T:System.Net.Http.HttpCompletionOption" />
@@ -711,7 +711,7 @@
                 <see cref="T:Microsoft.AspNetCore.Http.HttpContext" />
             </param>
             <param name="httpMethod">转发方式</param>
-            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址。</param>
+            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址</param>
             <param name="configure">自定义配置委托</param>
             <param name="completionOption">
                 <see cref="T:System.Net.Http.HttpCompletionOption" />
@@ -731,7 +731,7 @@
             <param name="httpContext">
                 <see cref="T:Microsoft.AspNetCore.Http.HttpContext" />
             </param>
-            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址。</param>
+            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址</param>
             <param name="configure">自定义配置委托</param>
             <param name="completionOption">
                 <see cref="T:System.Net.Http.HttpCompletionOption" />
@@ -752,7 +752,7 @@
                 <see cref="T:Microsoft.AspNetCore.Http.HttpContext" />
             </param>
             <param name="httpMethod">转发方式</param>
-            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址。</param>
+            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址</param>
             <param name="configure">自定义配置委托</param>
             <param name="completionOption">
                 <see cref="T:System.Net.Http.HttpCompletionOption" />
@@ -773,7 +773,7 @@
             <param name="httpContext">
                 <see cref="T:Microsoft.AspNetCore.Http.HttpContext" />
             </param>
-            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址。</param>
+            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址</param>
             <param name="configure">自定义配置委托</param>
             <param name="completionOption">
                 <see cref="T:System.Net.Http.HttpCompletionOption" />
@@ -794,7 +794,7 @@
                 <see cref="T:Microsoft.AspNetCore.Http.HttpContext" />
             </param>
             <param name="httpMethod">转发方式</param>
-            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址。</param>
+            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址</param>
             <param name="configure">自定义配置委托</param>
             <param name="completionOption">
                 <see cref="T:System.Net.Http.HttpCompletionOption" />
@@ -814,7 +814,7 @@
             <param name="httpContext">
                 <see cref="T:Microsoft.AspNetCore.Http.HttpContext" />
             </param>
-            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址。</param>
+            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址</param>
             <param name="configure">自定义配置委托</param>
             <param name="completionOption">
                 <see cref="T:System.Net.Http.HttpCompletionOption" />
@@ -835,7 +835,7 @@
                 <see cref="T:Microsoft.AspNetCore.Http.HttpContext" />
             </param>
             <param name="httpMethod">转发方式</param>
-            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址。</param>
+            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址</param>
             <param name="configure">自定义配置委托</param>
             <param name="completionOption">
                 <see cref="T:System.Net.Http.HttpCompletionOption" />
@@ -856,7 +856,7 @@
             <param name="httpContext">
                 <see cref="T:Microsoft.AspNetCore.Http.HttpContext" />
             </param>
-            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址。</param>
+            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址</param>
             <param name="configure">自定义配置委托</param>
             <param name="completionOption">
                 <see cref="T:System.Net.Http.HttpCompletionOption" />
@@ -876,7 +876,7 @@
                 <see cref="T:Microsoft.AspNetCore.Http.HttpContext" />
             </param>
             <param name="httpMethod">转发方式</param>
-            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址。</param>
+            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址</param>
             <param name="configure">自定义配置委托</param>
             <param name="completionOption">
                 <see cref="T:System.Net.Http.HttpCompletionOption" />
@@ -895,7 +895,7 @@
             <param name="httpContext">
                 <see cref="T:Microsoft.AspNetCore.Http.HttpContext" />
             </param>
-            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址。</param>
+            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址</param>
             <param name="configure">自定义配置委托</param>
             <param name="completionOption">
                 <see cref="T:System.Net.Http.HttpCompletionOption" />
@@ -915,7 +915,7 @@
                 <see cref="T:Microsoft.AspNetCore.Http.HttpContext" />
             </param>
             <param name="httpMethod">转发方式</param>
-            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址。</param>
+            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址</param>
             <param name="configure">自定义配置委托</param>
             <param name="completionOption">
                 <see cref="T:System.Net.Http.HttpCompletionOption" />
@@ -934,7 +934,7 @@
             <param name="httpContext">
                 <see cref="T:Microsoft.AspNetCore.Http.HttpContext" />
             </param>
-            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址。</param>
+            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址</param>
             <param name="configure">自定义配置委托</param>
             <param name="completionOption">
                 <see cref="T:System.Net.Http.HttpCompletionOption" />
@@ -954,7 +954,7 @@
                 <see cref="T:Microsoft.AspNetCore.Http.HttpContext" />
             </param>
             <param name="httpMethod">转发方式</param>
-            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址。</param>
+            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址</param>
             <param name="configure">自定义配置委托</param>
             <param name="completionOption">
                 <see cref="T:System.Net.Http.HttpCompletionOption" />
@@ -973,7 +973,7 @@
             <param name="httpContext">
                 <see cref="T:Microsoft.AspNetCore.Http.HttpContext" />
             </param>
-            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址。</param>
+            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址</param>
             <param name="configure">自定义配置委托</param>
             <param name="completionOption">
                 <see cref="T:System.Net.Http.HttpCompletionOption" />
@@ -993,7 +993,7 @@
                 <see cref="T:Microsoft.AspNetCore.Http.HttpContext" />
             </param>
             <param name="httpMethod">转发方式</param>
-            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址。</param>
+            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址</param>
             <param name="configure">自定义配置委托</param>
             <param name="completionOption">
                 <see cref="T:System.Net.Http.HttpCompletionOption" />
@@ -1012,7 +1012,7 @@
             <param name="httpContext">
                 <see cref="T:Microsoft.AspNetCore.Http.HttpContext" />
             </param>
-            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址。</param>
+            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址</param>
             <param name="configure">自定义配置委托</param>
             <param name="completionOption">
                 <see cref="T:System.Net.Http.HttpCompletionOption" />
@@ -1032,7 +1032,7 @@
                 <see cref="T:Microsoft.AspNetCore.Http.HttpContext" />
             </param>
             <param name="httpMethod">转发方式</param>
-            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址。</param>
+            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址</param>
             <param name="configure">自定义配置委托</param>
             <param name="completionOption">
                 <see cref="T:System.Net.Http.HttpCompletionOption" />
@@ -1051,7 +1051,7 @@
             <param name="httpContext">
                 <see cref="T:Microsoft.AspNetCore.Http.HttpContext" />
             </param>
-            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址。</param>
+            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址</param>
             <param name="configure">自定义配置委托</param>
             <param name="completionOption">
                 <see cref="T:System.Net.Http.HttpCompletionOption" />
@@ -1071,7 +1071,7 @@
                 <see cref="T:Microsoft.AspNetCore.Http.HttpContext" />
             </param>
             <param name="httpMethod">转发方式</param>
-            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址。</param>
+            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址</param>
             <param name="configure">自定义配置委托</param>
             <param name="completionOption">
                 <see cref="T:System.Net.Http.HttpCompletionOption" />
@@ -1090,7 +1090,7 @@
             <param name="httpContext">
                 <see cref="T:Microsoft.AspNetCore.Http.HttpContext" />
             </param>
-            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址。</param>
+            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址</param>
             <param name="configure">自定义配置委托</param>
             <param name="completionOption">
                 <see cref="T:System.Net.Http.HttpCompletionOption" />
@@ -1110,7 +1110,7 @@
                 <see cref="T:Microsoft.AspNetCore.Http.HttpContext" />
             </param>
             <param name="httpMethod">转发方式</param>
-            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址。</param>
+            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址</param>
             <param name="configure">自定义配置委托</param>
             <param name="completionOption">
                 <see cref="T:System.Net.Http.HttpCompletionOption" />
@@ -1129,7 +1129,7 @@
             <param name="httpContext">
                 <see cref="T:Microsoft.AspNetCore.Http.HttpContext" />
             </param>
-            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址。</param>
+            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址</param>
             <param name="configure">自定义配置委托</param>
             <param name="completionOption">
                 <see cref="T:System.Net.Http.HttpCompletionOption" />
@@ -1149,7 +1149,7 @@
                 <see cref="T:Microsoft.AspNetCore.Http.HttpContext" />
             </param>
             <param name="httpMethod">转发方式</param>
-            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址。</param>
+            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址</param>
             <param name="configure">自定义配置委托</param>
             <param name="completionOption">
                 <see cref="T:System.Net.Http.HttpCompletionOption" />
@@ -1168,7 +1168,7 @@
             <param name="httpContext">
                 <see cref="T:Microsoft.AspNetCore.Http.HttpContext" />
             </param>
-            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址。</param>
+            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址</param>
             <param name="configure">自定义配置委托</param>
             <param name="completionOption">
                 <see cref="T:System.Net.Http.HttpCompletionOption" />
@@ -1188,7 +1188,7 @@
                 <see cref="T:Microsoft.AspNetCore.Http.HttpContext" />
             </param>
             <param name="httpMethod">转发方式</param>
-            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址。</param>
+            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址</param>
             <param name="configure">自定义配置委托</param>
             <param name="completionOption">
                 <see cref="T:System.Net.Http.HttpCompletionOption" />
@@ -1207,7 +1207,7 @@
             <param name="httpContext">
                 <see cref="T:Microsoft.AspNetCore.Http.HttpContext" />
             </param>
-            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址。</param>
+            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址</param>
             <param name="configure">自定义配置委托</param>
             <param name="completionOption">
                 <see cref="T:System.Net.Http.HttpCompletionOption" />
@@ -1227,7 +1227,7 @@
                 <see cref="T:Microsoft.AspNetCore.Http.HttpContext" />
             </param>
             <param name="httpMethod">转发方式</param>
-            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址。</param>
+            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址</param>
             <param name="configure">自定义配置委托</param>
             <param name="completionOption">
                 <see cref="T:System.Net.Http.HttpCompletionOption" />
@@ -1246,7 +1246,7 @@
             <param name="httpContext">
                 <see cref="T:Microsoft.AspNetCore.Http.HttpContext" />
             </param>
-            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址。</param>
+            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址</param>
             <param name="configure">自定义配置委托</param>
             <param name="completionOption">
                 <see cref="T:System.Net.Http.HttpCompletionOption" />
@@ -1266,7 +1266,7 @@
                 <see cref="T:Microsoft.AspNetCore.Http.HttpContext" />
             </param>
             <param name="httpMethod">转发方式</param>
-            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址。</param>
+            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址</param>
             <param name="configure">自定义配置委托</param>
             <param name="completionOption">
                 <see cref="T:System.Net.Http.HttpCompletionOption" />
@@ -1285,7 +1285,7 @@
             <param name="httpContext">
                 <see cref="T:Microsoft.AspNetCore.Http.HttpContext" />
             </param>
-            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址。</param>
+            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址</param>
             <param name="configure">自定义配置委托</param>
             <param name="completionOption">
                 <see cref="T:System.Net.Http.HttpCompletionOption" />
@@ -1305,7 +1305,7 @@
                 <see cref="T:Microsoft.AspNetCore.Http.HttpContext" />
             </param>
             <param name="httpMethod">转发方式</param>
-            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址。</param>
+            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址</param>
             <param name="configure">自定义配置委托</param>
             <param name="completionOption">
                 <see cref="T:System.Net.Http.HttpCompletionOption" />
@@ -1324,7 +1324,7 @@
             <param name="httpContext">
                 <see cref="T:Microsoft.AspNetCore.Http.HttpContext" />
             </param>
-            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址。</param>
+            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址</param>
             <param name="configure">自定义配置委托</param>
             <param name="completionOption">
                 <see cref="T:System.Net.Http.HttpCompletionOption" />
@@ -1344,7 +1344,7 @@
                 <see cref="T:Microsoft.AspNetCore.Http.HttpContext" />
             </param>
             <param name="httpMethod">转发方式</param>
-            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址。</param>
+            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址</param>
             <param name="configure">自定义配置委托</param>
             <param name="completionOption">
                 <see cref="T:System.Net.Http.HttpCompletionOption" />
@@ -1363,7 +1363,7 @@
             <param name="httpContext">
                 <see cref="T:Microsoft.AspNetCore.Http.HttpContext" />
             </param>
-            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址。</param>
+            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址</param>
             <param name="configure">自定义配置委托</param>
             <param name="completionOption">
                 <see cref="T:System.Net.Http.HttpCompletionOption" />
@@ -1383,7 +1383,7 @@
                 <see cref="T:Microsoft.AspNetCore.Http.HttpContext" />
             </param>
             <param name="httpMethod">转发方式</param>
-            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址。</param>
+            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址</param>
             <param name="configure">自定义配置委托</param>
             <param name="completionOption">
                 <see cref="T:System.Net.Http.HttpCompletionOption" />
@@ -1402,7 +1402,7 @@
             <param name="httpContext">
                 <see cref="T:Microsoft.AspNetCore.Http.HttpContext" />
             </param>
-            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址。</param>
+            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址</param>
             <param name="configure">自定义配置委托</param>
             <param name="completionOption">
                 <see cref="T:System.Net.Http.HttpCompletionOption" />
@@ -1422,7 +1422,7 @@
                 <see cref="T:Microsoft.AspNetCore.Http.HttpContext" />
             </param>
             <param name="httpMethod">转发方式</param>
-            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址。</param>
+            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址</param>
             <param name="configure">自定义配置委托</param>
             <param name="completionOption">
                 <see cref="T:System.Net.Http.HttpCompletionOption" />
@@ -1441,7 +1441,7 @@
             <param name="httpContext">
                 <see cref="T:Microsoft.AspNetCore.Http.HttpContext" />
             </param>
-            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址。</param>
+            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址</param>
             <param name="configure">自定义配置委托</param>
             <param name="completionOption">
                 <see cref="T:System.Net.Http.HttpCompletionOption" />
@@ -1461,7 +1461,7 @@
                 <see cref="T:Microsoft.AspNetCore.Http.HttpContext" />
             </param>
             <param name="httpMethod">转发方式</param>
-            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址。</param>
+            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址</param>
             <param name="configure">自定义配置委托</param>
             <param name="completionOption">
                 <see cref="T:System.Net.Http.HttpCompletionOption" />
@@ -1481,7 +1481,7 @@
                 <see cref="T:Microsoft.AspNetCore.Http.HttpContext" />
             </param>
             <param name="resultType">转换的目标类型</param>
-            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址。</param>
+            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址</param>
             <param name="configure">自定义配置委托</param>
             <param name="completionOption">
                 <see cref="T:System.Net.Http.HttpCompletionOption" />
@@ -1502,7 +1502,7 @@
                 <see cref="T:Microsoft.AspNetCore.Http.HttpContext" />
             </param>
             <param name="httpMethod">转发方式</param>
-            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址。</param>
+            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址</param>
             <param name="configure">自定义配置委托</param>
             <param name="completionOption">
                 <see cref="T:System.Net.Http.HttpCompletionOption" />
@@ -1522,7 +1522,7 @@
                 <see cref="T:Microsoft.AspNetCore.Http.HttpContext" />
             </param>
             <param name="resultType">转换的目标类型</param>
-            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址。</param>
+            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址</param>
             <param name="configure">自定义配置委托</param>
             <param name="completionOption">
                 <see cref="T:System.Net.Http.HttpCompletionOption" />
@@ -1543,7 +1543,7 @@
             </param>
             <param name="resultType">转换的目标类型</param>
             <param name="httpMethod">转发方式</param>
-            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址。</param>
+            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址</param>
             <param name="configure">自定义配置委托</param>
             <param name="completionOption">
                 <see cref="T:System.Net.Http.HttpCompletionOption" />
@@ -1564,7 +1564,7 @@
                 <see cref="T:Microsoft.AspNetCore.Http.HttpContext" />
             </param>
             <param name="resultType">转换的目标类型</param>
-            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址。</param>
+            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址</param>
             <param name="configure">自定义配置委托</param>
             <param name="completionOption">
                 <see cref="T:System.Net.Http.HttpCompletionOption" />
@@ -1585,7 +1585,7 @@
             </param>
             <param name="resultType">转换的目标类型</param>
             <param name="httpMethod">转发方式</param>
-            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址。</param>
+            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址</param>
             <param name="configure">自定义配置委托</param>
             <param name="completionOption">
                 <see cref="T:System.Net.Http.HttpCompletionOption" />
@@ -1605,7 +1605,7 @@
                 <see cref="T:Microsoft.AspNetCore.Http.HttpContext" />
             </param>
             <param name="resultType">转换的目标类型</param>
-            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址。</param>
+            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址</param>
             <param name="configure">自定义配置委托</param>
             <param name="completionOption">
                 <see cref="T:System.Net.Http.HttpCompletionOption" />
@@ -1626,7 +1626,7 @@
             </param>
             <param name="resultType">转换的目标类型</param>
             <param name="httpMethod">转发方式</param>
-            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址。</param>
+            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址</param>
             <param name="configure">自定义配置委托</param>
             <param name="completionOption">
                 <see cref="T:System.Net.Http.HttpCompletionOption" />
@@ -1760,13 +1760,13 @@
             <summary>
                 <inheritdoc cref="T:HttpAgent.ForwardAttribute" />
             </summary>
-            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址。</param>
+            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址</param>
         </member>
         <member name="M:HttpAgent.ForwardAttribute.#ctor(System.String,System.Net.Http.HttpMethod)">
             <summary>
                 <inheritdoc cref="T:HttpAgent.ForwardAttribute" />
             </summary>
-            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址。</param>
+            <param name="requestUri">转发地址。若为空则尝试从请求标头 <c>X-Forward-To</c> 中获取目标地址</param>
             <param name="httpMethod">转发方式</param>
         </member>
         <member name="P:HttpAgent.ForwardAttribute.RequestUri">

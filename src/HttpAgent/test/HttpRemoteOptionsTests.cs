@@ -12,14 +12,14 @@ public class HttpRemoteOptionsTests
         var httpRemoteOptions = new HttpRemoteOptions();
         Assert.Equal("text/plain", httpRemoteOptions.DefaultContentType);
         Assert.Null(httpRemoteOptions.DefaultFileDownloadDirectory);
-        Assert.Null(httpRemoteOptions.HttpDeclarativeExtractors);
+        Assert.Null(httpRemoteOptions.DeclarativeExtractors);
         Assert.Equal(LogLevel.Warning, httpRemoteOptions.ProfilerLogLevel);
         Assert.True(httpRemoteOptions.AllowAutoRedirect);
         Assert.Equal(50, httpRemoteOptions.MaximumAutomaticRedirections);
         Assert.Null(httpRemoteOptions.FallbackBaseAddress);
         Assert.Null(httpRemoteOptions.Configuration);
         Assert.NotNull(httpRemoteOptions.UrlParameterFormatter);
-        Assert.Null(httpRemoteOptions.HttpRequestBuilderConfigurator);
+        Assert.Null(httpRemoteOptions.RequestBuilderConfigurator);
         Assert.NotNull(httpRemoteOptions.FallbackLogger);
 
         Assert.True(HttpRemoteOptions.JsonSerializerOptionsDefault.PropertyNameCaseInsensitive);

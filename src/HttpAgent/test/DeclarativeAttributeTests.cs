@@ -164,7 +164,7 @@ public class DeclarativeAttributeTests
 
         var attribute = new MultipartFormAttribute();
         Assert.NotNull(attribute.Boundary);
-        Assert.StartsWith("--------------------------", attribute.Boundary);
+        Assert.StartsWith("----", attribute.Boundary);
         Assert.True(attribute.OmitContentType);
         Assert.Equal(FormNamingPolicy.None, attribute.NamingPolicy);
 

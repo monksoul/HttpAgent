@@ -6,13 +6,6 @@ namespace HttpAgent.Tests;
 
 public class JsonCookiesExtractorTests
 {
-    private static HttpRequestBuilder CreateBuilder() =>
-        (HttpRequestBuilder)typeof(HttpRequestBuilder).GetConstructor(
-            BindingFlags.NonPublic | BindingFlags.Instance, null, Type.EmptyTypes, null)!.Invoke(null);
-
-    private static HttpJsonParsingContext CreateContext(string json) =>
-        new(JsonNode.Parse(json)!.AsObject());
-
     [Fact]
     public void PropertyName_ReturnOK()
     {
@@ -41,4 +34,11 @@ public class JsonCookiesExtractorTests
         Assert.NotNull(builder.Cookies);
         Assert.Empty(builder.Cookies);
     }
+
+    private static HttpRequestBuilder CreateBuilder() =>
+        (HttpRequestBuilder)typeof(HttpRequestBuilder).GetConstructor(
+            BindingFlags.NonPublic | BindingFlags.Instance, null, Type.EmptyTypes, null)!.Invoke(null);
+
+    private static HttpJsonParsingContext CreateContext(string json) =>
+        new(JsonNode.Parse(json)!.AsObject());
 }

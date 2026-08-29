@@ -13,7 +13,7 @@ public static class NumberExtensions
     ///     根据指定的单位将字节数进行转换
     /// </summary>
     /// <param name="byteSize">字节数</param>
-    /// <param name="unit">单位。可选值为：<c>B</c>, <c>KB</c>, <c>MB</c>, <c>GB</c>, <c>TB</c>, <c>PB</c>, <c>EB</c>。</param>
+    /// <param name="unit">单位。可选值为：<c>B</c>, <c>KB</c>, <c>MB</c>, <c>GB</c>, <c>TB</c>, <c>PB</c>, <c>EB</c></param>
     /// <returns>
     ///     <see cref="double" />
     /// </returns>
@@ -47,7 +47,7 @@ public static class NumberExtensions
     ///     根据指定的单位将字节数进行转换
     /// </summary>
     /// <param name="byteSize">字节数</param>
-    /// <param name="unit">单位。可选值为：<c>B</c>, <c>KB</c>, <c>MB</c>, <c>GB</c>, <c>TB</c>, <c>PB</c>, <c>EB</c>。</param>
+    /// <param name="unit">单位。可选值为：<c>B</c>, <c>KB</c>, <c>MB</c>, <c>GB</c>, <c>TB</c>, <c>PB</c>, <c>EB</c></param>
     /// <returns>
     ///     <see cref="double" />
     /// </returns>

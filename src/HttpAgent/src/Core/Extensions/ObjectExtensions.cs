@@ -73,7 +73,7 @@ internal static class ObjectExtensions
     /// </param>
     /// <param name="returnPropertyInfo">
     ///     当无法通过已知类型转换而回退到反射读取公开属性时，如果为 <c>true</c> 则字典的值将保存 <see cref="PropertyInfo" />
-    ///     对象，否则保存属性的实际值。默认值为 <c>false</c>
+    ///     对象，否则保存属性的实际值。默认值为：<c>false</c>
     /// </param>
     /// <returns>
     ///     <see cref="IDictionary{TKey,TValue}" />

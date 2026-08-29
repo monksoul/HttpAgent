@@ -6,17 +6,6 @@ namespace HttpAgent.Tests;
 
 public class CurlHeaderExtractorTests
 {
-    private static HttpRequestBuilder CreateBuilder()
-    {
-        var ctor = typeof(HttpRequestBuilder).GetConstructor(
-            BindingFlags.NonPublic | BindingFlags.Instance,
-            null, Type.EmptyTypes, null);
-        Assert.NotNull(ctor);
-        return (HttpRequestBuilder)ctor.Invoke(null);
-    }
-
-    private static HttpCurlParsingContext CreateContext(params string[] tokens) => new(tokens);
-
     [Fact]
     public void Flags_ReturnOK()
     {
@@ -146,4 +135,15 @@ public class CurlHeaderExtractorTests
         Assert.True(builder.Headers.ContainsKey("Accept"));
         Assert.Equal("application/json", builder.Headers["Accept"][0]);
     }
+
+    private static HttpRequestBuilder CreateBuilder()
+    {
+        var ctor = typeof(HttpRequestBuilder).GetConstructor(
+            BindingFlags.NonPublic | BindingFlags.Instance,
+            null, Type.EmptyTypes, null);
+        Assert.NotNull(ctor);
+        return (HttpRequestBuilder)ctor.Invoke(null);
+    }
+
+    private static HttpCurlParsingContext CreateContext(params string[] tokens) => new(tokens);
 }

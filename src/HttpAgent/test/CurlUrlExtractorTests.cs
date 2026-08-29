@@ -6,17 +6,6 @@ namespace HttpAgent.Tests;
 
 public class CurlUrlExtractorTests
 {
-    private static HttpRequestBuilder CreateBuilder()
-    {
-        var ctor = typeof(HttpRequestBuilder).GetConstructor(
-            BindingFlags.NonPublic | BindingFlags.Instance,
-            null, Type.EmptyTypes, null);
-        Assert.NotNull(ctor);
-        return (HttpRequestBuilder)ctor.Invoke(null);
-    }
-
-    private static HttpCurlParsingContext CreateContext(params string[] tokens) => new(tokens);
-
     [Fact]
     public void Order_ReturnOK()
     {
@@ -178,4 +167,15 @@ public class CurlUrlExtractorTests
         Assert.NotNull(builder.RequestUri);
         Assert.Equal("/api/data", builder.RequestUri.OriginalString);
     }
+
+    private static HttpRequestBuilder CreateBuilder()
+    {
+        var ctor = typeof(HttpRequestBuilder).GetConstructor(
+            BindingFlags.NonPublic | BindingFlags.Instance,
+            null, Type.EmptyTypes, null);
+        Assert.NotNull(ctor);
+        return (HttpRequestBuilder)ctor.Invoke(null);
+    }
+
+    private static HttpCurlParsingContext CreateContext(params string[] tokens) => new(tokens);
 }

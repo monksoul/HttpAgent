@@ -816,6 +816,29 @@ public class WebSocketClientTests
     }
 
     [Fact]
+    public async Task ReceiveAsync_ReturnOK()
+    {
+        using var webSocketClient = new WebSocketClient("ws://localhost:12345");
+
+        webSocketClient._clientWebSocket = new ClientWebSocket();
+
+        var stopped = false;
+        webSocketClient.ReceivingStopped += (_, _) =>
+        {
+            stopped = true;
+            return Task.CompletedTask;
+        };
+
+        await webSocketClient.ReceiveAsync(TestContext.Current.CancellationToken);
+
+        Assert.True(stopped);
+        Assert.NotNull(webSocketClient._messageCancellationTokenSource);
+
+        webSocketClient.CleanupResources();
+        Assert.Null(webSocketClient._clientWebSocket);
+    }
+
+    [Fact]
     public async Task ReceiveAsync_TextMessage_ReturnOK()
     {
         var port = NetworkUtility.FindAvailableTcpPort();

@@ -145,7 +145,7 @@ public class HttpDeclarativeBuilderTests
 
         var httpRequestBuilder =
             builder.Build(
-                new HttpRemoteOptions { HttpDeclarativeExtractors = [() => [new CustomHttpDeclarativeExtractor()]] },
+                new HttpRemoteOptions { DeclarativeExtractors = [() => [new CustomHttpDeclarativeExtractor()]] },
                 serviceProvider);
         Assert.Equal(HttpMethod.Get, httpRequestBuilder.HttpMethod);
         Assert.Equal("https://furion.net/", httpRequestBuilder.RequestUri?.ToString());

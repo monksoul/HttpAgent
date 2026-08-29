@@ -63,7 +63,7 @@ public static class FileUtility
     ///     尝试验证文件大小
     /// </summary>
     /// <param name="filePath">文件路径</param>
-    /// <param name="maxFileSizeInBytes">允许的文件大小。以字节为单位。</param>
+    /// <param name="maxFileSizeInBytes">允许的文件大小。以字节为单位</param>
     /// <returns>
     ///     <see cref="bool" />
     /// </returns>
@@ -90,7 +90,7 @@ public static class FileUtility
     ///     验证文件大小
     /// </summary>
     /// <param name="filePath">文件路径</param>
-    /// <param name="maxFileSizeInBytes">允许的文件大小。以字节为单位。</param>
+    /// <param name="maxFileSizeInBytes">允许的文件大小。以字节为单位</param>
     /// <exception cref="InvalidOperationException"></exception>
     public static void ValidateSize(string filePath, long maxFileSizeInBytes)
     {

@@ -6,17 +6,6 @@ namespace HttpAgent.Tests;
 
 public class CurlTimeoutExtractorTests
 {
-    private static HttpRequestBuilder CreateBuilder()
-    {
-        var ctor = typeof(HttpRequestBuilder).GetConstructor(
-            BindingFlags.NonPublic | BindingFlags.Instance,
-            null, Type.EmptyTypes, null);
-        Assert.NotNull(ctor);
-        return (HttpRequestBuilder)ctor.Invoke(null);
-    }
-
-    private static HttpCurlParsingContext CreateContext(params string[] tokens) => new(tokens);
-
     [Fact]
     public void Flags_ReturnOK()
     {
@@ -127,4 +116,15 @@ public class CurlTimeoutExtractorTests
         Assert.Equal(2, context.CurrentIndex);
         Assert.Null(builder.TimeoutOptions?.Timeout);
     }
+
+    private static HttpRequestBuilder CreateBuilder()
+    {
+        var ctor = typeof(HttpRequestBuilder).GetConstructor(
+            BindingFlags.NonPublic | BindingFlags.Instance,
+            null, Type.EmptyTypes, null);
+        Assert.NotNull(ctor);
+        return (HttpRequestBuilder)ctor.Invoke(null);
+    }
+
+    private static HttpCurlParsingContext CreateContext(params string[] tokens) => new(tokens);
 }

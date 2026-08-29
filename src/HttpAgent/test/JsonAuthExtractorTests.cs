@@ -6,13 +6,6 @@ namespace HttpAgent.Tests;
 
 public class JsonAuthExtractorTests
 {
-    private static HttpRequestBuilder CreateBuilder() =>
-        (HttpRequestBuilder)typeof(HttpRequestBuilder).GetConstructor(
-            BindingFlags.NonPublic | BindingFlags.Instance, null, Type.EmptyTypes, null)!.Invoke(null);
-
-    private static HttpJsonParsingContext CreateContext(string json) =>
-        new(JsonNode.Parse(json)!.AsObject());
-
     [Fact]
     public void PropertyName_ReturnOK()
     {
@@ -112,4 +105,11 @@ public class JsonAuthExtractorTests
         new JsonAuthExtractor().Extract(builder, context);
         Assert.NotNull(builder.AuthenticationHeader);
     }
+
+    private static HttpRequestBuilder CreateBuilder() =>
+        (HttpRequestBuilder)typeof(HttpRequestBuilder).GetConstructor(
+            BindingFlags.NonPublic | BindingFlags.Instance, null, Type.EmptyTypes, null)!.Invoke(null);
+
+    private static HttpJsonParsingContext CreateContext(string json) =>
+        new(JsonNode.Parse(json)!.AsObject());
 }

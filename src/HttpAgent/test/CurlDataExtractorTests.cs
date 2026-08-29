@@ -6,24 +6,6 @@ namespace HttpAgent.Tests;
 
 public class CurlDataExtractorTests
 {
-    private static HttpRequestBuilder CreateBuilder()
-    {
-        var ctor = typeof(HttpRequestBuilder).GetConstructor(
-            BindingFlags.NonPublic | BindingFlags.Instance,
-            null, Type.EmptyTypes, null);
-        Assert.NotNull(ctor);
-        return (HttpRequestBuilder)ctor.Invoke(null);
-    }
-
-    private static HttpCurlParsingContext CreateContext(params string[] tokens) => new(tokens);
-
-    private static string CreateTempFile(string content = "hello world", Encoding? encoding = null)
-    {
-        var path = Path.GetTempFileName();
-        File.WriteAllText(path, content, encoding ?? new UTF8Encoding(false));
-        return path;
-    }
-
     [Fact]
     public void Flags_ReturnOK()
     {
@@ -462,5 +444,23 @@ public class CurlDataExtractorTests
         var context = CreateContext("--data-binary", $"@{nonExistentPath}");
 
         Assert.Throws<FileNotFoundException>(() => extractor.TryExtract(builder, context));
+    }
+
+    private static HttpRequestBuilder CreateBuilder()
+    {
+        var ctor = typeof(HttpRequestBuilder).GetConstructor(
+            BindingFlags.NonPublic | BindingFlags.Instance,
+            null, Type.EmptyTypes, null);
+        Assert.NotNull(ctor);
+        return (HttpRequestBuilder)ctor.Invoke(null);
+    }
+
+    private static HttpCurlParsingContext CreateContext(params string[] tokens) => new(tokens);
+
+    private static string CreateTempFile(string content = "hello world", Encoding? encoding = null)
+    {
+        var path = Path.GetTempFileName();
+        File.WriteAllText(path, content, encoding ?? new UTF8Encoding(false));
+        return path;
     }
 }

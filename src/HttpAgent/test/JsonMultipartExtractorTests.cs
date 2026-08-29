@@ -6,13 +6,6 @@ namespace HttpAgent.Tests;
 
 public class JsonMultipartExtractorTests
 {
-    private static HttpRequestBuilder CreateBuilder() =>
-        (HttpRequestBuilder)typeof(HttpRequestBuilder).GetConstructor(
-            BindingFlags.NonPublic | BindingFlags.Instance, null, Type.EmptyTypes, null)!.Invoke(null);
-
-    private static HttpJsonParsingContext CreateContext(string json) =>
-        new(JsonNode.Parse(json)!.AsObject());
-
     [Fact]
     public void PropertyName_ReturnOK()
     {
@@ -291,4 +284,11 @@ public class JsonMultipartExtractorTests
         Assert.Equal("logo.png", items[0].FileName);
         Assert.True(items[0].RawContent is Stream);
     }
+
+    private static HttpRequestBuilder CreateBuilder() =>
+        (HttpRequestBuilder)typeof(HttpRequestBuilder).GetConstructor(
+            BindingFlags.NonPublic | BindingFlags.Instance, null, Type.EmptyTypes, null)!.Invoke(null);
+
+    private static HttpJsonParsingContext CreateContext(string json) =>
+        new(JsonNode.Parse(json)!.AsObject());
 }

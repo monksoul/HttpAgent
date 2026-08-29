@@ -38,8 +38,8 @@ internal static class IDictionaryExtensions
     /// <param name="concatDictionary">
     ///     <see cref="IDictionary{TKey, TValue}" />
     /// </param>
-    /// <param name="allowDuplicates">是否允许重复添加。默认值为：<c>true</c>。</param>
-    /// <param name="replace">是否值已存在时则采用替换的方式，否则采用追加方式。默认值为 <c>false</c>。</param>
+    /// <param name="allowDuplicates">是否允许重复添加。默认值为：<c>true</c></param>
+    /// <param name="replace">是否值已存在时则采用替换的方式，否则采用追加方式。默认值为：<c>false</c></param>
     internal static void AddOrUpdate<TKey, TValue>(this IDictionary<TKey, List<TValue>> dictionary,
         IDictionary<TKey, TValue> concatDictionary, bool allowDuplicates = true, bool replace = false)
         where TKey : notnull

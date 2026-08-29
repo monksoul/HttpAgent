@@ -7,6 +7,9 @@ namespace HttpAgent.Tests;
 public class HelpersTests
 {
     [Fact]
+    public void New_ReturnOK() => Assert.NotNull(HttpAgent.Helpers.SharedClient.Value);
+
+    [Fact]
     public void WrapDecompressionStream_ReturnOK()
     {
         var filePath = Path.Combine(AppContext.BaseDirectory, "test.txt");
@@ -86,7 +89,7 @@ public class HelpersTests
         Assert.NotNull(stream);
 
         using var stream2 = HttpAgent.Helpers.GetStreamFromRemote("https://furion.net",
-            (client, request) => { request.Headers.TryAddWithoutValidation("framework", "Furion"); });
+            request => { request.Headers.TryAddWithoutValidation("framework", "Furion"); });
         Assert.NotNull(stream2);
     }
 

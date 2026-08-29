@@ -6,17 +6,6 @@ namespace HttpAgent.Tests;
 
 public class CurlFormExtractorTests
 {
-    private static HttpRequestBuilder CreateBuilder()
-    {
-        var ctor = typeof(HttpRequestBuilder).GetConstructor(
-            BindingFlags.NonPublic | BindingFlags.Instance,
-            null, Type.EmptyTypes, null);
-        Assert.NotNull(ctor);
-        return (HttpRequestBuilder)ctor.Invoke(null);
-    }
-
-    private static HttpCurlParsingContext CreateContext(params string[] tokens) => new(tokens);
-
     [Fact]
     public void Flags_ReturnOK()
     {
@@ -329,4 +318,15 @@ public class CurlFormExtractorTests
         Assert.NotNull(items[0].FileName);
         Assert.Equal("logo.png", items[0].FileName);
     }
+
+    private static HttpRequestBuilder CreateBuilder()
+    {
+        var ctor = typeof(HttpRequestBuilder).GetConstructor(
+            BindingFlags.NonPublic | BindingFlags.Instance,
+            null, Type.EmptyTypes, null);
+        Assert.NotNull(ctor);
+        return (HttpRequestBuilder)ctor.Invoke(null);
+    }
+
+    private static HttpCurlParsingContext CreateContext(params string[] tokens) => new(tokens);
 }

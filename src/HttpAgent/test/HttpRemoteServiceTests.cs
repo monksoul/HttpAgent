@@ -1581,7 +1581,7 @@ public class HttpRemoteServiceTests
         var builder = WebApplication.CreateBuilder(urls);
         builder.Services.AddHttpClient(string.Empty).ConfigureOptions(options =>
         {
-            options.HttpAccessTokenProvider = new HttpAccessTokenProvider();
+            options.AccessTokenProvider = new HttpAccessTokenProvider();
         });
         builder.Services.AddHttpRemote();
         await using var app = builder.Build();
@@ -1616,7 +1616,7 @@ public class HttpRemoteServiceTests
         var builder = WebApplication.CreateBuilder(urls);
         builder.Services.AddHttpClient(string.Empty).ConfigureOptions(options =>
         {
-            options.HttpAccessTokenProvider = new HttpAccessTokenProvider();
+            options.AccessTokenProvider = new HttpAccessTokenProvider();
         });
         builder.Services.AddHttpRemote();
         await using var app = builder.Build();
@@ -1661,7 +1661,7 @@ public class HttpRemoteServiceTests
         var builder = WebApplication.CreateBuilder(urls);
         builder.Services.AddHttpClient(string.Empty).ConfigureOptions(options =>
         {
-            options.HttpAccessTokenProvider = new HttpAccessTokenProvider();
+            options.AccessTokenProvider = new HttpAccessTokenProvider();
         });
         builder.Services.AddHttpRemote();
         await using var app = builder.Build();
@@ -1695,7 +1695,7 @@ public class HttpRemoteServiceTests
         var builder = WebApplication.CreateBuilder(urls);
         builder.Services.AddHttpClient(string.Empty).ConfigureOptions(options =>
         {
-            options.HttpAccessTokenProvider = new HttpAccessTokenProvider();
+            options.AccessTokenProvider = new HttpAccessTokenProvider();
         });
         builder.Services.AddHttpRemote();
         await using var app = builder.Build();
@@ -1742,7 +1742,7 @@ public class HttpRemoteServiceTests
         var builder = WebApplication.CreateBuilder(urls);
         builder.Services.AddHttpClient(string.Empty).ConfigureOptions(options =>
         {
-            options.HttpAccessTokenProvider = new HttpAccessTokenProvider();
+            options.AccessTokenProvider = new HttpAccessTokenProvider();
         });
         builder.Services.AddHttpRemote();
         await using var app = builder.Build();

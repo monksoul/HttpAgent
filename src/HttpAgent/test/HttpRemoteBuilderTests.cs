@@ -556,8 +556,8 @@ public class HttpRemoteBuilderTests
         Assert.NotNull(httpTestProxy.InterfaceType);
         Assert.Equal(typeof(IHttpTest), httpTestProxy.InterfaceType);
 
-        Assert.NotNull(remoteOptions.HttpDeclarativeExtractors);
-        Assert.Single(remoteOptions.HttpDeclarativeExtractors);
+        Assert.NotNull(remoteOptions.DeclarativeExtractors);
+        Assert.Single(remoteOptions.DeclarativeExtractors);
         Assert.NotNull(remoteOptions.PipelineHandlerTypes);
         Assert.Equal(16, remoteOptions.PipelineHandlerTypes.Count);
         Assert.Equal([

@@ -6,17 +6,6 @@ namespace HttpAgent.Tests;
 
 public class CurlAuthExtractorTests
 {
-    private static HttpRequestBuilder CreateBuilder()
-    {
-        var ctor = typeof(HttpRequestBuilder).GetConstructor(
-            BindingFlags.NonPublic | BindingFlags.Instance,
-            null, Type.EmptyTypes, null);
-        Assert.NotNull(ctor);
-        return (HttpRequestBuilder)ctor.Invoke(null);
-    }
-
-    private static HttpCurlParsingContext CreateContext(params string[] tokens) => new(tokens);
-
     [Fact]
     public void FlagsWithArgument_ReturnOK() =>
         Assert.Equal(["-u", "--user", "--bearer"], CurlAuthExtractor._flagsWithArgument);
@@ -261,4 +250,15 @@ public class CurlAuthExtractorTests
         Assert.Equal("user", builder.Items[Constants.INTERNAL_AUTH_USERNAME_KEY]);
         Assert.Equal("pass", builder.Items[Constants.INTERNAL_AUTH_PASSWORD_KEY]);
     }
+
+    private static HttpRequestBuilder CreateBuilder()
+    {
+        var ctor = typeof(HttpRequestBuilder).GetConstructor(
+            BindingFlags.NonPublic | BindingFlags.Instance,
+            null, Type.EmptyTypes, null);
+        Assert.NotNull(ctor);
+        return (HttpRequestBuilder)ctor.Invoke(null);
+    }
+
+    private static HttpCurlParsingContext CreateContext(params string[] tokens) => new(tokens);
 }

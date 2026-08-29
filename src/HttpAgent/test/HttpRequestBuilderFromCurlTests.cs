@@ -8,32 +8,14 @@ namespace HttpAgent.Tests;
 
 public class HttpRequestBuilderFromCurlTests
 {
-    private static string CreateTempFile(string content)
+    [Fact]
+    public void FromCurl_Invalid_Parameters()
     {
-        var path = Path.GetTempFileName();
-        File.WriteAllText(path, content, new UTF8Encoding(false));
-        return path;
-    }
-
-    [Fact]
-    public void FromCurl_NullCommand_Invalid_Parameters() =>
         Assert.Throws<ArgumentNullException>(() => HttpRequestBuilder.FromCurl(null!));
-
-    [Fact]
-    public void FromCurl_EmptyCommand_Invalid_Parameters() =>
         Assert.Throws<ArgumentException>(() => HttpRequestBuilder.FromCurl(string.Empty));
-
-    [Fact]
-    public void FromCurl_WhiteSpaceCommand_Invalid_Parameters() =>
         Assert.Throws<ArgumentException>(() => HttpRequestBuilder.FromCurl("   \t  "));
-
-    [Fact]
-    public void FromCurl_NoTokens_Invalid_Parameters() =>
         Assert.Throws<InvalidOperationException>(() => HttpRequestBuilder.FromCurl("curl"));
 
-    [Fact]
-    public void FromCurl_WithoutCurlPrefix_Invalid_Parameters()
-    {
         var exception = Assert.Throws<InvalidOperationException>(() =>
             HttpRequestBuilder.FromCurl("-X GET http://example.com"));
         Assert.Equal("The cURL command must start with 'curl'.", exception.Message);
@@ -586,5 +568,12 @@ public class HttpRequestBuilderFromCurlTests
 
         Assert.Throws<FileNotFoundException>(() =>
             HttpRequestBuilder.FromCurl($"curl -d @{nonExistentPath} http://example.com"));
+    }
+
+    private static string CreateTempFile(string content)
+    {
+        var path = Path.GetTempFileName();
+        File.WriteAllText(path, content, new UTF8Encoding(false));
+        return path;
     }
 }

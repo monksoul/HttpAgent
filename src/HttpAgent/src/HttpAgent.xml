@@ -581,7 +581,7 @@
         </member>
         <member name="M:HttpAgent.HttpAssertionBuilder.RequestSatisfies(System.Action{System.Net.Http.HttpRequestMessage})">
             <summary>
-                自定义请求消息断言（同步检查）
+                自定义请求消息断言
             </summary>
             <param name="assertion">断言委托，参数为 <see cref="T:System.Net.Http.HttpRequestMessage" /></param>
             <returns>
@@ -591,7 +591,7 @@
         </member>
         <member name="M:HttpAgent.HttpAssertionBuilder.RequestSatisfies(System.Func{System.Net.Http.HttpRequestMessage,System.Threading.Tasks.Task})">
             <summary>
-                自定义请求消息断言（异步检查）
+                自定义请求消息断言
             </summary>
             <param name="assertion">异步断言委托</param>
             <returns>
@@ -760,7 +760,7 @@
         </member>
         <member name="M:HttpAgent.HttpAssertionBuilder.ResponseSatisfies(System.Action{System.Net.Http.HttpResponseMessage})">
             <summary>
-                自定义响应消息断言（同步检查）
+                自定义响应消息断言
             </summary>
             <param name="assertion">断言委托，参数为 <see cref="T:System.Net.Http.HttpResponseMessage" /></param>
             <returns>
@@ -770,7 +770,7 @@
         </member>
         <member name="M:HttpAgent.HttpAssertionBuilder.ResponseSatisfies(System.Func{System.Net.Http.HttpResponseMessage,System.Threading.Tasks.Task})">
             <summary>
-                自定义响应消息断言（异步检查）
+                自定义响应消息断言
             </summary>
             <param name="assertion">异步断言委托</param>
             <returns>
@@ -1223,7 +1223,7 @@
             <param name="httpMethod">请求方式</param>
             <param name="requestUri">请求地址</param>
             <param name="filePath">文件路径</param>
-            <param name="name">表单名称；默认值为 <c>file</c>。</param>
+            <param name="name">表单名称；默认值为：<c>file</c></param>
             <param name="onProgressChanged">用于传输进度发生变化时执行的委托</param>
             <param name="fileName">文件的名称</param>
             <param name="configure">自定义配置委托</param>
@@ -1238,7 +1238,7 @@
             <param name="httpMethod">请求方式</param>
             <param name="requestUri">请求地址</param>
             <param name="filePath">文件路径</param>
-            <param name="name">表单名称；默认值为 <c>file</c>。</param>
+            <param name="name">表单名称；默认值为：<c>file</c></param>
             <param name="onProgressChanged">用于传输进度发生变化时执行的委托</param>
             <param name="fileName">文件的名称</param>
             <param name="configure">自定义配置委托</param>
@@ -1252,7 +1252,7 @@
             </summary>
             <param name="requestUri">请求地址</param>
             <param name="filePath">文件路径</param>
-            <param name="name">表单名称；默认值为 <c>file</c>。</param>
+            <param name="name">表单名称；默认值为：<c>file</c></param>
             <param name="onProgressChanged">用于传输进度发生变化时执行的委托</param>
             <param name="fileName">文件的名称</param>
             <param name="configure">自定义配置委托</param>
@@ -1266,7 +1266,7 @@
             </summary>
             <param name="requestUri">请求地址</param>
             <param name="filePath">文件路径</param>
-            <param name="name">表单名称；默认值为 <c>file</c>。</param>
+            <param name="name">表单名称；默认值为：<c>file</c></param>
             <param name="onProgressChanged">用于传输进度发生变化时执行的委托</param>
             <param name="fileName">文件的名称</param>
             <param name="configure">自定义配置委托</param>
@@ -1368,7 +1368,7 @@
             </summary>
             <param name="httpMethod">请求方式</param>
             <param name="requestUri">请求地址</param>
-            <param name="numberOfRequests">并发请求数量，默认值为：100。</param>
+            <param name="numberOfRequests">并发请求数量，默认值为：100</param>
             <param name="configure">自定义配置委托</param>
             <returns>
                 <see cref="T:HttpAgent.HttpStressTestHarnessBuilder" />
@@ -1380,7 +1380,7 @@
             </summary>
             <param name="httpMethod">请求方式</param>
             <param name="requestUri">请求地址</param>
-            <param name="numberOfRequests">并发请求数量，默认值为：100。</param>
+            <param name="numberOfRequests">并发请求数量，默认值为：100</param>
             <param name="configure">自定义配置委托</param>
             <returns>
                 <see cref="T:HttpAgent.HttpStressTestHarnessBuilder" />
@@ -1391,7 +1391,7 @@
                 创建 <see cref="T:HttpAgent.HttpStressTestHarnessBuilder" /> 构建器
             </summary>
             <param name="requestUri">请求地址</param>
-            <param name="numberOfRequests">并发请求数量，默认值为：100。</param>
+            <param name="numberOfRequests">并发请求数量，默认值为：100</param>
             <param name="configure">自定义配置委托</param>
             <returns>
                 <see cref="T:HttpAgent.HttpStressTestHarnessBuilder" />
@@ -1402,7 +1402,7 @@
                 创建 <see cref="T:HttpAgent.HttpStressTestHarnessBuilder" /> 构建器
             </summary>
             <param name="requestUri">请求地址</param>
-            <param name="numberOfRequests">并发请求数量，默认值为：100。</param>
+            <param name="numberOfRequests">并发请求数量，默认值为：100</param>
             <param name="configure">自定义配置委托</param>
             <returns>
                 <see cref="T:HttpAgent.HttpStressTestHarnessBuilder" />
@@ -1556,7 +1556,7 @@
                 用于传输操作的缓冲区大小
             </summary>
             <remarks>
-                <para>以字节为单位，默认值为 <c>80 KB</c>。</para>
+                <para>以字节为单位，默认值为：<c>80 KB</c>。</para>
                 <para>建议下载小于 <c>10M</c> 的文件使用默认配置，若文件较大，建议设置为 <c>1M</c>（即 <c>1024 * 1024</c>）。</para>
             </remarks>
         </member>
@@ -1647,7 +1647,7 @@
             </summary>
             <param name="bufferSize">用于传输操作的缓冲区大小</param>
             <remarks>
-                <para>以字节为单位，默认值为 <c>80 KB</c>。</para>
+                <para>以字节为单位，默认值为：<c>80 KB</c>。</para>
                 <para>建议下载小于 <c>10M</c> 的文件使用默认配置，若文件较大，建议设置为 <c>1M</c>（即 <c>1024 * 1024</c>）。</para>
             </remarks>
             <returns>
@@ -1946,7 +1946,7 @@
             <summary>
                 设置允许的文件大小
             </summary>
-            <param name="maxFileSizeInBytes">允许的文件大小。以字节为单位。</param>
+            <param name="maxFileSizeInBytes">允许的文件大小。以字节为单位</param>
             <returns>
                 <see cref="T:HttpAgent.HttpFileUploadBuilder" />
             </returns>
@@ -2299,7 +2299,7 @@
                 添加 JSON 内容
             </summary>
             <param name="rawJson">JSON 字符串/原始对象</param>
-            <param name="name">表单名称。该值不为空时作为表单的一项。否则将遍历对象类型的每一个公开属性作为表单的项。</param>
+            <param name="name">表单名称。该值不为空时作为表单的一项。否则将遍历对象类型的每一个公开属性作为表单的项</param>
             <param name="contentEncoding">内容编码</param>
             <param name="contentType">内容类型</param>
             <param name="jsonSerializerOptions">
@@ -2380,7 +2380,7 @@
                 添加对象内容
             </summary>
             <param name="rawObject">原始对象</param>
-            <param name="name">表单名称。该值不为空时作为表单的一项。否则将遍历对象类型的每一个公开属性作为表单的项。</param>
+            <param name="name">表单名称。该值不为空时作为表单的一项。否则将遍历对象类型的每一个公开属性作为表单的项</param>
             <param name="contentType">内容类型</param>
             <param name="contentEncoding">内容编码</param>
             <returns>
@@ -2389,7 +2389,7 @@
             <exception cref="T:System.ArgumentException"></exception>
             <exception cref="T:System.ArgumentNullException"></exception>
         </member>
-        <member name="M:HttpAgent.HttpMultipartFormDataBuilder.AddFileFromRemote(System.String,System.String,System.String,System.String,System.Text.Encoding,System.Action{System.Net.Http.HttpClient,System.Net.Http.HttpRequestMessage},System.Net.Http.HttpMethod)">
+        <member name="M:HttpAgent.HttpMultipartFormDataBuilder.AddFileFromRemote(System.String,System.String,System.String,System.String,System.Text.Encoding,System.Action{System.Net.Http.HttpRequestMessage},System.Net.Http.HttpMethod)">
             <summary>
                 从互联网 URL 中添加文件
             </summary>
@@ -2447,7 +2447,7 @@
             <param name="fileName">文件的名称</param>
             <param name="contentType">内容类型</param>
             <param name="contentEncoding">内容编码</param>
-            <param name="progressInterval">进度更新（通知）的间隔时间。默认值为 250 毫秒。</param>
+            <param name="progressInterval">进度更新（通知）的间隔时间。默认值为 250 毫秒</param>
             <returns>
                 <see cref="T:HttpAgent.HttpMultipartFormDataBuilder" />
             </returns>
@@ -3267,7 +3267,7 @@
                 <see cref="T:HttpAgent.HttpRequestBuilder" />
             </returns>
         </member>
-        <member name="M:HttpAgent.HttpRequestBuilder.SetFileContent(System.String,System.String,System.String,System.Text.Encoding,System.Action{System.Net.Http.HttpClient,System.Net.Http.HttpRequestMessage},System.Net.Http.HttpMethod)">
+        <member name="M:HttpAgent.HttpRequestBuilder.SetFileContent(System.String,System.String,System.String,System.Text.Encoding,System.Action{System.Net.Http.HttpRequestMessage},System.Net.Http.HttpMethod)">
             <summary>
                 从本地路径或互联网地址中设置文件内容
             </summary>
@@ -3345,7 +3345,7 @@
                 如果 <see cref="P:HttpAgent.HttpRequestBuilder.RawContent" /> 实现了 <see cref="T:System.IDisposable" />，并且此前已通过 <see cref="M:HttpAgent.HttpRequestBuilder.AddDisposable(System.IDisposable)" />
                 将其添加到可释放对象列表中，则该方法会将其从列表中移除。
             </remarks>
-            <param name="disposeRawContent">是否需要是否原始内容（若实现 <see cref="T:System.IDisposable" /> 接口）。默认值为：<c>false</c>。</param>
+            <param name="disposeRawContent">是否需要是否原始内容（若实现 <see cref="T:System.IDisposable" /> 接口）。默认值为：<c>false</c></param>
             <returns>
                 <see cref="T:HttpAgent.HttpRequestBuilder" />
             </returns>
@@ -3446,7 +3446,7 @@
             <remarks>支持多次调用。</remarks>
             <param name="headerValue">请求标头值格式化字符串</param>
             <param name="escape">是否转义字符串，默认 <c>false</c></param>
-            <param name="replace">是否替换已存在的请求标头。默认值为 <c>false</c></param>
+            <param name="replace">是否替换已存在的请求标头。默认值为：<c>false</c></param>
             <returns>
                 <see cref="T:HttpAgent.HttpRequestBuilder" />
             </returns>
@@ -3459,7 +3459,7 @@
             <param name="key">键</param>
             <param name="value">值</param>
             <param name="escape">是否转义字符串，默认 <c>false</c></param>
-            <param name="replace">是否替换已存在的请求标头。默认值为 <c>false</c></param>
+            <param name="replace">是否替换已存在的请求标头。默认值为：<c>false</c></param>
             <param name="format">要使用的格式，仅当 <paramref name="value" /> 实现 <see cref="T:System.IFormattable" /> 时有效</param>
             <returns>
                 <see cref="T:HttpAgent.HttpRequestBuilder" />
@@ -3473,7 +3473,7 @@
             <remarks>支持多次调用。</remarks>
             <param name="headers">请求标头集合</param>
             <param name="escape">是否转义字符串，默认 <c>false</c></param>
-            <param name="replace">是否替换已存在的请求标头。默认值为 <c>false</c></param>
+            <param name="replace">是否替换已存在的请求标头。默认值为：<c>false</c></param>
             <returns>
                 <see cref="T:HttpAgent.HttpRequestBuilder" />
             </returns>
@@ -3486,7 +3486,7 @@
             <remarks>支持多次调用。</remarks>
             <param name="headerSource">请求标头源对象</param>
             <param name="escape">是否转义字符串，默认 <c>false</c></param>
-            <param name="replace">是否替换已存在的请求标头。默认值为 <c>false</c></param>
+            <param name="replace">是否替换已存在的请求标头。默认值为：<c>false</c></param>
             <returns>
                 <see cref="T:HttpAgent.HttpRequestBuilder" />
             </returns>
@@ -3552,8 +3552,8 @@
             <remarks>支持多次调用。</remarks>
             <param name="key">键</param>
             <param name="value">值</param>
-            <param name="replace">是否替换已存在的查询参数。默认值为 <c>false</c></param>
-            <param name="ignoreNullValues">是否忽略空值。默认值为 <c>false</c></param>
+            <param name="replace">是否替换已存在的查询参数。默认值为：<c>false</c></param>
+            <param name="ignoreNullValues">是否忽略空值。默认值为：<c>false</c></param>
             <param name="format">要使用的格式，仅当 <paramref name="value" /> 实现 <see cref="T:System.IFormattable" /> 时有效</param>
             <returns>
                 <see cref="T:HttpAgent.HttpRequestBuilder" />
@@ -3567,8 +3567,8 @@
             <remarks>支持多次调用。</remarks>
             <param name="key">键</param>
             <param name="valueProvider">值提供器</param>
-            <param name="replace">是否替换已存在的查询参数。默认值为 <c>false</c></param>
-            <param name="ignoreNullValues">是否忽略空值。默认值为 <c>false</c></param>
+            <param name="replace">是否替换已存在的查询参数。默认值为：<c>false</c></param>
+            <param name="ignoreNullValues">是否忽略空值。默认值为：<c>false</c></param>
             <returns>
                 <see cref="T:HttpAgent.HttpRequestBuilder" />
             </returns>
@@ -3581,8 +3581,8 @@
             <remarks>支持多次调用。</remarks>
             <param name="key">键</param>
             <param name="valueProvider">值提供器</param>
-            <param name="replace">是否替换已存在的查询参数。默认值为 <c>false</c></param>
-            <param name="ignoreNullValues">是否忽略空值。默认值为 <c>false</c></param>
+            <param name="replace">是否替换已存在的查询参数。默认值为：<c>false</c></param>
+            <param name="ignoreNullValues">是否忽略空值。默认值为：<c>false</c></param>
             <returns>
                 <see cref="T:HttpAgent.HttpRequestBuilder" />
             </returns>
@@ -3594,8 +3594,8 @@
             </summary>
             <remarks>支持多次调用。</remarks>
             <param name="parameters">查询参数集合</param>
-            <param name="replace">是否替换已存在的查询参数。默认值为 <c>false</c></param>
-            <param name="ignoreNullValues">是否忽略空值。默认值为 <c>false</c></param>
+            <param name="replace">是否替换已存在的查询参数。默认值为：<c>false</c></param>
+            <param name="ignoreNullValues">是否忽略空值。默认值为：<c>false</c></param>
             <returns>
                 <see cref="T:HttpAgent.HttpRequestBuilder" />
             </returns>
@@ -3607,9 +3607,9 @@
             </summary>
             <remarks>支持多次调用。</remarks>
             <param name="parameterSource">查询参数集合</param>
-            <param name="prefix">参数前缀。对于对象类型可生成如 <c>prefix.Name=furion</c> 与 <c>prefix.Age=30</c> 参数格式。</param>
-            <param name="replace">是否替换已存在的查询参数。默认值为 <c>false</c></param>
-            <param name="ignoreNullValues">是否忽略空值。默认值为 <c>false</c></param>
+            <param name="prefix">参数前缀。对于对象类型可生成如 <c>prefix.Name=furion</c> 与 <c>prefix.Age=30</c> 参数格式</param>
+            <param name="replace">是否替换已存在的查询参数。默认值为：<c>false</c></param>
+            <param name="ignoreNullValues">是否忽略空值。默认值为：<c>false</c></param>
             <returns>
                 <see cref="T:HttpAgent.HttpRequestBuilder" />
             </returns>
@@ -3664,7 +3664,7 @@
             </summary>
             <remarks>支持多次调用。</remarks>
             <param name="parameterSource">路径参数源对象</param>
-            <param name="prefix">模板字符串前缀。若该参数值不为空，则支持 <c>{prefix.Prop.SubProp}</c> 对象路径方式。</param>
+            <param name="prefix">模板字符串前缀。若该参数值不为空，则支持 <c>{prefix.Prop.SubProp}</c> 对象路径方式</param>
             <returns>
                 <see cref="T:HttpAgent.HttpRequestBuilder" />
             </returns>
@@ -3880,7 +3880,7 @@
         </member>
         <member name="M:HttpAgent.HttpRequestBuilder.AddDigestAuthentication(System.String,System.String)">
             <summary>
-                设置 Digest 摘要身份认证凭据请求授权标头
+                设置 Digest（摘要）身份认证凭据请求授权标头
             </summary>
             <remarks>建议先使用 <see cref="M:HttpAgent.DigestCredentials.GetDigestCredentials(System.String,System.String,System.String,System.Net.Http.HttpMethod)" /> 获取凭证并缓存，再直接设置 <c>Authorization</c> 标头，避免每次请求触发探测。</remarks>
             <param name="username">用户名</param>
@@ -4274,7 +4274,7 @@
                 设置异常抑制
             </summary>
             <remarks>重复调用仅最后一次调用生效。</remarks>
-            <param name="enable">是否启用异常抑制。当设置为 <c>false</c> 时，将禁用异常抑制机制。</param>
+            <param name="enable">是否启用异常抑制。当设置为 <c>false</c> 时，将禁用异常抑制机制</param>
             <returns>
                 <see cref="T:HttpAgent.HttpRequestBuilder" />
             </returns>
@@ -4412,7 +4412,7 @@
                 设置在创建重定向构建器时进行额外配置的委托
             </summary>
             <remarks>支持多次调用。</remarks>
-            <param name="configure">自定义配置委托。第一个参数是当前（原始）构建器，第二个参数是即将用于重定向的克隆构建器。可以在此处移除敏感的 Header、修改 URL 等。</param>
+            <param name="configure">自定义配置委托。第一个参数是当前（原始）构建器，第二个参数是即将用于重定向的克隆构建器。可以在此处移除敏感的 Header、修改 URL 等</param>
             <returns>
                 <see cref="T:HttpAgent.HttpRequestBuilder" />
             </returns>
@@ -4507,7 +4507,7 @@
                 设置 SOAP 请求地址
             </summary>
             <param name="soapAction">SOAPAction 头的值</param>
-            <param name="addQuotes">是否自动为该值添加双引号（"）包裹。SOAP 1.1 规范建议将非空值用双引号括起，但并非强制。默认值为：<c>false</c>。</param>
+            <param name="addQuotes">是否自动为该值添加双引号（"）包裹。SOAP 1.1 规范建议将非空值用双引号括起，但并非强制。默认值为：<c>false</c></param>
             <returns>
                 <see cref="T:HttpAgent.HttpRequestBuilder" />
             </returns>
@@ -4915,7 +4915,7 @@
             <summary>
                 如果 HTTP 响应的 <c>IsSuccessStatusCode</c> 属性是 <c>false</c>，则引发异常。
             </summary>
-            <remarks>默认值为 <c>false</c>。</remarks>
+            <remarks>默认值为：<c>false</c>。</remarks>
         </member>
         <member name="P:HttpAgent.HttpRequestBuilder.DisableCacheEnabled">
             <summary>
@@ -5599,7 +5599,7 @@
             <param name="httpMethod">请求方式</param>
             <param name="requestUri">请求地址</param>
             <param name="filePath">文件路径</param>
-            <param name="name">表单名称；默认值为 <c>file</c>。</param>
+            <param name="name">表单名称；默认值为：<c>file</c></param>
             <param name="onProgressChanged">用于传输进度发生变化时执行的委托</param>
             <param name="fileName">文件的名称</param>
             <param name="configure">自定义配置委托</param>
@@ -5614,7 +5614,7 @@
             <param name="httpMethod">请求方式</param>
             <param name="requestUri">请求地址</param>
             <param name="filePath">文件路径</param>
-            <param name="name">表单名称；默认值为 <c>file</c>。</param>
+            <param name="name">表单名称；默认值为：<c>file</c></param>
             <param name="onProgressChanged">用于传输进度发生变化时执行的委托</param>
             <param name="fileName">文件的名称</param>
             <param name="configure">自定义配置委托</param>
@@ -5628,7 +5628,7 @@
             </summary>
             <param name="requestUri">请求地址</param>
             <param name="filePath">文件路径</param>
-            <param name="name">表单名称；默认值为 <c>file</c>。</param>
+            <param name="name">表单名称；默认值为：<c>file</c></param>
             <param name="onProgressChanged">用于传输进度发生变化时执行的委托</param>
             <param name="fileName">文件的名称</param>
             <param name="configure">自定义配置委托</param>
@@ -5642,7 +5642,7 @@
             </summary>
             <param name="requestUri">请求地址</param>
             <param name="filePath">文件路径</param>
-            <param name="name">表单名称；默认值为 <c>file</c>。</param>
+            <param name="name">表单名称；默认值为：<c>file</c></param>
             <param name="onProgressChanged">用于传输进度发生变化时执行的委托</param>
             <param name="fileName">文件的名称</param>
             <param name="configure">自定义配置委托</param>
@@ -5744,7 +5744,7 @@
             </summary>
             <param name="httpMethod">请求方式</param>
             <param name="requestUri">请求地址</param>
-            <param name="numberOfRequests">并发请求数量，默认值为：100。</param>
+            <param name="numberOfRequests">并发请求数量，默认值为：100</param>
             <param name="configure">自定义配置委托</param>
             <returns>
                 <see cref="T:HttpAgent.HttpStressTestHarnessBuilder" />
@@ -5756,7 +5756,7 @@
             </summary>
             <param name="httpMethod">请求方式</param>
             <param name="requestUri">请求地址</param>
-            <param name="numberOfRequests">并发请求数量，默认值为：100。</param>
+            <param name="numberOfRequests">并发请求数量，默认值为：100</param>
             <param name="configure">自定义配置委托</param>
             <returns>
                 <see cref="T:HttpAgent.HttpStressTestHarnessBuilder" />
@@ -5767,7 +5767,7 @@
                 创建 <see cref="T:HttpAgent.HttpStressTestHarnessBuilder" /> 构建器
             </summary>
             <param name="requestUri">请求地址</param>
-            <param name="numberOfRequests">并发请求数量，默认值为：100。</param>
+            <param name="numberOfRequests">并发请求数量，默认值为：100</param>
             <param name="configure">自定义配置委托</param>
             <returns>
                 <see cref="T:HttpAgent.HttpStressTestHarnessBuilder" />
@@ -5778,7 +5778,7 @@
                 创建 <see cref="T:HttpAgent.HttpStressTestHarnessBuilder" /> 构建器
             </summary>
             <param name="requestUri">请求地址</param>
-            <param name="numberOfRequests">并发请求数量，默认值为：100。</param>
+            <param name="numberOfRequests">并发请求数量，默认值为：100</param>
             <param name="configure">自定义配置委托</param>
             <returns>
                 <see cref="T:HttpAgent.HttpStressTestHarnessBuilder" />
@@ -6189,7 +6189,7 @@
             <summary>
                 设置是否自动修正请求方法
             </summary>
-            <param name="enabled">若为 <c>true</c> 则当请求为 GET 或 HEAD 且包含请求内容时，自动将方法改为 POST；默认值为：<c>true</c>。</param>
+            <param name="enabled">若为 <c>true</c> 则当请求为 GET 或 HEAD 且包含请求内容时，自动将方法改为 POST；默认值为：<c>true</c></param>
             <returns>
                 <see cref="T:HttpAgent.HttpServerSentEventsBuilder" />
             </returns>
@@ -7094,7 +7094,7 @@
         <member name="M:HttpAgent.Core.Converters.Json.FlexibleDateTimeConverter.Regex">
             <remarks>
             Pattern:<br/>
-            <code>^/Date\(([+-]*\d+)\)/$</code><br/>
+            <code>^/Date\\(([+-]*\\d+)\\)/$</code><br/>
             Options:<br/>
             <code>RegexOptions.CultureInvariant</code><br/>
             Explanation:<br/>
@@ -7102,7 +7102,7 @@
             ○ Match if at the beginning of the string.<br/>
             ○ Match the string "/Date(".<br/>
             ○ 1st capture group.<br/>
-                ○ Match a character in the set [+\-] atomically any number of times.<br/>
+                ○ Match a character in the set [+-] atomically any number of times.<br/>
                 ○ Match a Unicode digit atomically at least once.<br/>
             ○ Match the string ")/".<br/>
             ○ Match if at the end of the string or if before an ending newline.<br/>
@@ -7123,7 +7123,7 @@
         <member name="M:HttpAgent.Core.Converters.Json.FlexibleDateTimeOffsetConverter.Regex">
             <remarks>
             Pattern:<br/>
-            <code>^/Date\(([+-]*\d+)([+-])(\d{2})(\d{2})\)/$</code><br/>
+            <code>^/Date\\(([+-]*\\d+)([+-])(\\d{2})(\\d{2})\\)/$</code><br/>
             Options:<br/>
             <code>RegexOptions.CultureInvariant</code><br/>
             Explanation:<br/>
@@ -7131,10 +7131,10 @@
             ○ Match if at the beginning of the string.<br/>
             ○ Match the string "/Date(".<br/>
             ○ 1st capture group.<br/>
-                ○ Match a character in the set [+\-] atomically any number of times.<br/>
+                ○ Match a character in the set [+-] atomically any number of times.<br/>
                 ○ Match a Unicode digit atomically at least once.<br/>
             ○ 2nd capture group.<br/>
-                ○ Match a character in the set [+\-].<br/>
+                ○ Match a character in the set [+-].<br/>
             ○ 3rd capture group.<br/>
                 ○ Match a Unicode digit exactly 2 times.<br/>
             ○ 4th capture group.<br/>
@@ -7273,8 +7273,8 @@
             <param name="concatDictionary">
                 <see cref="T:System.Collections.Generic.IDictionary`2" />
             </param>
-            <param name="allowDuplicates">是否允许重复添加。默认值为：<c>true</c>。</param>
-            <param name="replace">是否值已存在时则采用替换的方式，否则采用追加方式。默认值为 <c>false</c>。</param>
+            <param name="allowDuplicates">是否允许重复添加。默认值为：<c>true</c></param>
+            <param name="replace">是否值已存在时则采用替换的方式，否则采用追加方式。默认值为：<c>false</c></param>
         </member>
         <member name="M:HttpAgent.Core.Extensions.IDictionaryExtensions.AddOrUpdate``2(System.Collections.Generic.IDictionary{``0,``1},System.Collections.Generic.IDictionary{``0,``1})">
             <summary>
@@ -7369,7 +7369,7 @@
                 根据指定的单位将字节数进行转换
             </summary>
             <param name="byteSize">字节数</param>
-            <param name="unit">单位。可选值为：<c>B</c>, <c>KB</c>, <c>MB</c>, <c>GB</c>, <c>TB</c>, <c>PB</c>, <c>EB</c>。</param>
+            <param name="unit">单位。可选值为：<c>B</c>, <c>KB</c>, <c>MB</c>, <c>GB</c>, <c>TB</c>, <c>PB</c>, <c>EB</c></param>
             <returns>
                 <see cref="T:System.Double" />
             </returns>
@@ -7380,7 +7380,7 @@
                 根据指定的单位将字节数进行转换
             </summary>
             <param name="byteSize">字节数</param>
-            <param name="unit">单位。可选值为：<c>B</c>, <c>KB</c>, <c>MB</c>, <c>GB</c>, <c>TB</c>, <c>PB</c>, <c>EB</c>。</param>
+            <param name="unit">单位。可选值为：<c>B</c>, <c>KB</c>, <c>MB</c>, <c>GB</c>, <c>TB</c>, <c>PB</c>, <c>EB</c></param>
             <returns>
                 <see cref="T:System.Double" />
             </returns>
@@ -7457,7 +7457,7 @@
             </param>
             <param name="returnPropertyInfo">
                 当无法通过已知类型转换而回退到反射读取公开属性时，如果为 <c>true</c> 则字典的值将保存 <see cref="T:System.Reflection.PropertyInfo" />
-                对象，否则保存属性的实际值。默认值为 <c>false</c>
+                对象，否则保存属性的实际值。默认值为：<c>false</c>
             </param>
             <returns>
                 <see cref="T:System.Collections.Generic.IDictionary`2" />
@@ -7616,7 +7616,7 @@
             <param name="replacementSource">
                 <see cref="T:System.Object" />
             </param>
-            <param name="prefix">模板字符串前缀；默认值为：<c>model</c>。</param>
+            <param name="prefix">模板字符串前缀；默认值为：<c>model</c></param>
             <param name="bindingFlags">
                 <see cref="T:System.Reflection.BindingFlags" />
             </param>
@@ -7728,7 +7728,7 @@
         <member name="M:HttpAgent.Core.Extensions.StringExtensions.PlaceholderRegex">
             <remarks>
             Pattern:<br/>
-            <code>\{\s*(?:\*\*)?\s*(\w+(?:\s*\.\s*\w+|\s*\[\s*\d+\s*\])*)\s*(\?)?\s*\}</code><br/>
+            <code>\\{\\s*(?:\\*\\*)?\\s*(\\w+(?:\\s*\\.\\s*\\w+|\\s*\\[\\s*\\d+\\s*\\])*)\\s*(\\?)?\\s*\\}</code><br/>
             Explanation:<br/>
             <code>
             ○ Match '{'.<br/>
@@ -7739,13 +7739,14 @@
             ○ 1st capture group.<br/>
                 ○ Match a word character greedily at least once.<br/>
                 ○ Loop greedily any number of times.<br/>
-                    ○ Match a whitespace character atomically any number of times.<br/>
                     ○ Match with 2 alternative expressions.<br/>
                         ○ Match a sequence of expressions.<br/>
+                            ○ Match a whitespace character atomically any number of times.<br/>
                             ○ Match '.'.<br/>
                             ○ Match a whitespace character atomically any number of times.<br/>
                             ○ Match a word character greedily at least once.<br/>
                         ○ Match a sequence of expressions.<br/>
+                            ○ Match a whitespace character atomically any number of times.<br/>
                             ○ Match '['.<br/>
                             ○ Match a whitespace character atomically any number of times.<br/>
                             ○ Match a Unicode digit atomically at least once.<br/>
@@ -7763,7 +7764,7 @@
         <member name="M:HttpAgent.Core.Extensions.StringExtensions.ConfigurationKeyRegex">
             <remarks>
             Pattern:<br/>
-            <code>\[\[\s*(?:\*\*)?\s*([\w\-:]+)((?:\s*\|\s*[\w\-:]+)*)\s*(?:\|\|\s*([^\]]*))?\s*(\?)?\s*\]\]</code><br/>
+            <code>\\[\\[\\s*(?:\\*\\*)?\\s*([\\w\\-:]+)((?:\\s*\\|\\s*[\\w\\-:]+)*)\\s*(?:\\|\\|\\s*([^\\]]*))?\\s*(\\?)?\\s*\\]\\]</code><br/>
             Explanation:<br/>
             <code>
             ○ Match the string "[[".<br/>
@@ -7772,13 +7773,13 @@
                 ○ Match the string "**".<br/>
             ○ Match a whitespace character greedily any number of times.<br/>
             ○ 1st capture group.<br/>
-                ○ Match a character in the set [\-:\w] greedily at least once.<br/>
+                ○ Match a character in the set [-:\w] greedily at least once.<br/>
             ○ 2nd capture group.<br/>
                 ○ Loop greedily any number of times.<br/>
                     ○ Match a whitespace character atomically any number of times.<br/>
                     ○ Match '|'.<br/>
                     ○ Match a whitespace character greedily any number of times.<br/>
-                    ○ Match a character in the set [\-:\w] greedily at least once.<br/>
+                    ○ Match a character in the set [-:\w] greedily at least once.<br/>
             ○ Match a whitespace character greedily any number of times.<br/>
             ○ Optional (greedy).<br/>
                 ○ Match the string "||".<br/>
@@ -8127,7 +8128,7 @@
                 尝试验证文件大小
             </summary>
             <param name="filePath">文件路径</param>
-            <param name="maxFileSizeInBytes">允许的文件大小。以字节为单位。</param>
+            <param name="maxFileSizeInBytes">允许的文件大小。以字节为单位</param>
             <returns>
                 <see cref="T:System.Boolean" />
             </returns>
@@ -8138,7 +8139,7 @@
                 验证文件大小
             </summary>
             <param name="filePath">文件路径</param>
-            <param name="maxFileSizeInBytes">允许的文件大小。以字节为单位。</param>
+            <param name="maxFileSizeInBytes">允许的文件大小。以字节为单位</param>
             <exception cref="T:System.InvalidOperationException"></exception>
         </member>
         <member name="M:HttpAgent.Core.Utilities.FileUtility.GetValidFileExtensions(System.String[])">
@@ -8389,7 +8390,7 @@
                 检查指定端口是否正在使用
             </summary>
             <remarks>如果端口正在使用则返回 <c>true</c>，否则返回 <c>false</c>。</remarks>
-            <param name="port">要检查的端口号。</param>
+            <param name="port">要检查的端口号</param>
             <returns>
                 <see cref="T:System.Boolean" />
             </returns>
@@ -8880,7 +8881,7 @@
             <param name="builder">
                 <see cref="T:Microsoft.Extensions.DependencyInjection.IHttpClientBuilder" />
             </param>
-            <param name="disableInProduction">是否在生产环境中禁用。默认值为：<c>false</c>。</param>
+            <param name="disableInProduction">是否在生产环境中禁用。默认值为：<c>false</c></param>
             <returns>
                 <see cref="T:Microsoft.Extensions.DependencyInjection.IHttpClientBuilder" />
             </returns>
@@ -9252,12 +9253,12 @@
         <member name="M:HttpAgent.Extensions.HttpRemoteExtensions.UnicodeEscapeRegex">
             <remarks>
             Pattern:<br/>
-            <code>\\u([0-9a-fA-F]{4})</code><br/>
+            <code>\\\\u([0-9a-fA-F]{4})</code><br/>
             Explanation:<br/>
             <code>
             ○ Match the string "\\u".<br/>
             ○ 1st capture group.<br/>
-                ○ Match a hexadecimal digit exactly 4 times.<br/>
+                ○ Match a character in the set [0-9A-Fa-f] exactly 4 times.<br/>
             </code>
             </remarks>
         </member>
@@ -9794,6 +9795,12 @@
                 HTTP 远程请求模块帮助类
             </summary>
         </member>
+        <member name="F:HttpAgent.Helpers.SharedClient">
+            <summary>
+                共享 <see cref="T:System.Net.Http.HttpClient" /> 实例
+            </summary>
+            <remarks>参考文献：https://learn.microsoft.com/zh-cn/dotnet/fundamentals/networking/http/httpclient-guidelines#recommended-use。</remarks>
+        </member>
         <member name="F:HttpAgent.Helpers.HttpQuery">
             <summary>
                 HTTP QUERY <see cref="T:System.Net.Http.HttpMethod" /> 静态实例
@@ -9839,13 +9846,12 @@
                 <see cref="T:System.Boolean" />
             </returns>
         </member>
-        <member name="M:HttpAgent.Helpers.GetStreamFromRemote(System.String,System.Action{System.Net.Http.HttpClient,System.Net.Http.HttpRequestMessage},System.Int64,System.Net.Http.HttpMethod)">
+        <member name="M:HttpAgent.Helpers.GetStreamFromRemote(System.String,System.Action{System.Net.Http.HttpRequestMessage},System.Net.Http.HttpMethod)">
             <summary>
                 从互联网 URL 地址中加载流
             </summary>
             <param name="requestUri">互联网 URL 地址</param>
             <param name="configure">自定义配置委托</param>
-            <param name="maxResponseContentBufferSize">响应内容的最大缓存大小。默认值为：<c>100MB</c>。</param>
             <param name="httpMethod"><see cref="T:System.Net.Http.HttpMethod" />，默认值为：<see cref="P:System.Net.Http.HttpMethod.Get" /></param>
             <returns>
                 <see cref="T:System.IO.Stream" />
@@ -9976,7 +9982,7 @@
         <member name="M:HttpAgent.Helpers.RFC2047Regex">
             <remarks>
             Pattern:<br/>
-            <code>=\?(?&lt;charset&gt;[^?]+)\?(?&lt;encoding&gt;[BbQq])\?(?&lt;text&gt;[^?]*)\?=</code><br/>
+            <code>=\\?(?&lt;charset&gt;[^?]+)\\?(?&lt;encoding&gt;[BbQq])\\?(?&lt;text&gt;[^?]*)\\?=</code><br/>
             Explanation:<br/>
             <code>
             ○ Match the string "=?".<br/>
@@ -9995,7 +10001,7 @@
         <member name="M:HttpAgent.Helpers.EncodedWordGapRegex">
             <remarks>
             Pattern:<br/>
-            <code>\?=\s+=\?</code><br/>
+            <code>\\?=\\s+=\\?</code><br/>
             Explanation:<br/>
             <code>
             ○ Match the string "?=".<br/>
@@ -10453,7 +10459,7 @@
         </member>
         <member name="F:HttpAgent.LongPollingManager.ChannelCapacity">
             <summary>
-                通道最大容量，用于背压控制
+                通道最大容量
             </summary>
         </member>
         <member name="F:HttpAgent.LongPollingManager._httpLongPollingBuilder">
@@ -10849,7 +10855,7 @@
         </member>
         <member name="T:HttpAgent.DigestCredentials">
             <summary>
-                摘要认证
+                Digest（摘要）认证
             </summary>
         </member>
         <member name="P:HttpAgent.DigestCredentials.Username">
@@ -10904,7 +10910,7 @@
         </member>
         <member name="M:HttpAgent.DigestCredentials.GetDigestCredentials(System.String,System.String,System.String,System.Net.Http.HttpMethod)">
             <summary>
-                获取 Digest 摘要认证授权凭证
+                获取 Digest（摘要）认证授权凭证
             </summary>
             <param name="requestUri">请求地址</param>
             <param name="username">用户名</param>
@@ -11207,7 +11213,7 @@
         <member name="M:HttpAgent.FileTransferProgress.AnsiRegex">
             <remarks>
             Pattern:<br/>
-            <code>\x1b\[[0-9;]*[a-zA-Z]|\x1b\].*?\x07</code><br/>
+            <code>\\x1b\\[[0-9;]*[a-zA-Z]|\\x1b\\].*?\\x07</code><br/>
             Explanation:<br/>
             <code>
             ○ Match '\u001b'.<br/>
@@ -11215,7 +11221,7 @@
                 ○ Match a sequence of expressions.<br/>
                     ○ Match '['.<br/>
                     ○ Match a character in the set [0-9;] atomically any number of times.<br/>
-                    ○ Match an ASCII letter.<br/>
+                    ○ Match a character in the set [A-Za-z].<br/>
                 ○ Match a sequence of expressions.<br/>
                     ○ Match ']'.<br/>
                     ○ Match a character other than '\n' lazily any number of times.<br/>
@@ -12652,6 +12658,10 @@
             <summary>
                 JSON 序列化配置
             </summary>
+            <remarks>
+                在应用程序启动时，<c>IHttpClientBuilder.ConfigureOptions(Action)</c> 方法会读取
+                <see cref="P:HttpAgent.HttpRemoteOptions.JsonSerializerOptions" /> 的值，并将其设置到此属性。
+            </remarks>
         </member>
         <member name="P:HttpAgent.HttpClientOptions.JsonResponseWrapper">
             <summary>
@@ -12667,12 +12677,12 @@
                 是否全局启用 JSON 响应反序列化包装器
             </summary>
         </member>
-        <member name="P:HttpAgent.HttpClientOptions.HttpAccessTokenProvider">
+        <member name="P:HttpAgent.HttpClientOptions.AccessTokenProvider">
             <summary>
                 Access Token 提供器配置
             </summary>
         </member>
-        <member name="P:HttpAgent.HttpClientOptions.HttpRequestEventHandler">
+        <member name="P:HttpAgent.HttpClientOptions.RequestEventHandler">
             <summary>
                 事件处理程序提供器配置
             </summary>
@@ -12758,7 +12768,7 @@
                 URL 参数格式化程序
             </summary>
         </member>
-        <member name="P:HttpAgent.HttpRemoteOptions.HttpRequestBuilderConfigurator">
+        <member name="P:HttpAgent.HttpRemoteOptions.RequestBuilderConfigurator">
             <summary>
                 <see cref="T:HttpAgent.HttpRequestBuilder" /> 统一配置器
             </summary>
@@ -12769,7 +12779,7 @@
                 未注册日志服务时的备用日志输出委托
             </summary>
         </member>
-        <member name="P:HttpAgent.HttpRemoteOptions.HttpDeclarativeExtractors">
+        <member name="P:HttpAgent.HttpRemoteOptions.DeclarativeExtractors">
             <summary>
                 自定义 HTTP 声明式 <see cref="T:HttpAgent.IHttpDeclarativeExtractor" /> 集合提供器
             </summary>
@@ -13059,8 +13069,9 @@
         </member>
         <member name="M:HttpAgent.HttpCurlParsingContext.PeekNext">
             <summary>
-                预览下一个 Token（不移动指针）
+                预览下一个 Token
             </summary>
+            <remarks>不移动指针。</remarks>
             <returns>
                 <see cref="T:System.String" />
             </returns>
@@ -13069,7 +13080,7 @@
             <summary>
                 前进指定步数
             </summary>
-            <param name="count">前进步数，默认值为 <c>1</c>。</param>
+            <param name="count">前进步数，默认值为：<c>1</c></param>
         </member>
         <member name="M:HttpAgent.HttpCurlParsingContext.Reset">
             <summary>
@@ -13571,7 +13582,7 @@
         </member>
         <member name="P:HttpAgent.HeaderAttribute.Replace">
             <summary>
-                是否替换已存在的请求标头。默认值为 <c>false</c>
+                是否替换已存在的请求标头。默认值为：<c>false</c>
             </summary>
         </member>
         <member name="P:HttpAgent.HeaderAttribute.Format">
@@ -14077,14 +14088,14 @@
         </member>
         <member name="P:HttpAgent.QueryParamAttribute.Replace">
             <summary>
-                是否替换已存在的查询参数。默认值为 <c>false</c>
+                是否替换已存在的查询参数。默认值为：<c>false</c>
             </summary>
         </member>
         <member name="P:HttpAgent.QueryParamAttribute.IgnoreNullValues">
             <summary>
                 是否忽略空值
             </summary>
-            <remarks>设置为 <c>true</c> 之后，当参数值为 <c>null</c> 时将被忽略。默认值为 <c>false</c>。</remarks>
+            <remarks>设置为 <c>true</c> 之后，当参数值为 <c>null</c> 时将被忽略。默认值为：<c>false</c>。</remarks>
         </member>
         <member name="P:HttpAgent.QueryParamAttribute.Format">
             <summary>
@@ -14294,7 +14305,7 @@
             <summary>
                 <inheritdoc cref="T:HttpAgent.SuppressExceptionsAttribute" />
             </summary>
-            <param name="enabled">是否启用异常抑制。当设置为 <c>false</c> 时，将禁用异常抑制机制。</param>
+            <param name="enabled">是否启用异常抑制。当设置为 <c>false</c> 时，将禁用异常抑制机制</param>
         </member>
         <member name="M:HttpAgent.SuppressExceptionsAttribute.#ctor(System.Type[])">
             <summary>
@@ -15027,7 +15038,7 @@
                 获取被调用方法指定特性的所有实例
             </summary>
             <param name="inherit">是否在基类或被代理的接口中搜索</param>
-            <param name="methodScanFirst">是否优先查找 <see cref="T:System.Reflection.MethodInfo" /> 的特性。默认值为：<c>true</c>。</param>
+            <param name="methodScanFirst">是否优先查找 <see cref="T:System.Reflection.MethodInfo" /> 的特性。默认值为：<c>true</c></param>
             <typeparam name="TAttribute">
                 <see cref="T:System.Attribute" />
             </typeparam>
@@ -15161,6 +15172,9 @@
             </summary>
         </member>
         <member name="P:HttpAgent.JsonMethodExtractor.PropertyName">
+            <inheritdoc />
+        </member>
+        <member name="P:HttpAgent.JsonMethodExtractor.Aliases">
             <inheritdoc />
         </member>
         <member name="M:HttpAgent.JsonMethodExtractor.Extract(HttpAgent.HttpRequestBuilder,System.Text.Json.Nodes.JsonNode,HttpAgent.HttpJsonParsingContext)">
@@ -15894,12 +15908,12 @@
         <member name="M:HttpAgent.StatusCodePipelineHandler.StatusCodeRangeRegex">
             <remarks>
             Pattern:<br/>
-            <code>^\d+[-~]\d+$</code><br/>
+            <code>^\\d+[-~]\\d+$</code><br/>
             Explanation:<br/>
             <code>
             ○ Match if at the beginning of the string.<br/>
             ○ Match a Unicode digit atomically at least once.<br/>
-            ○ Match a character in the set [\-~].<br/>
+            ○ Match a character in the set [-~].<br/>
             ○ Match a Unicode digit atomically at least once.<br/>
             ○ Match if at the end of the string or if before an ending newline.<br/>
             </code>
@@ -15908,7 +15922,7 @@
         <member name="M:HttpAgent.StatusCodePipelineHandler.StatusCodeCompareRegex">
             <remarks>
             Pattern:<br/>
-            <code>^([&lt;&gt;]=?|=|&gt;|&lt;)(\d+)$</code><br/>
+            <code>^([&lt;&gt;]=?|=|&gt;|&lt;)(\\d+)$</code><br/>
             Explanation:<br/>
             <code>
             ○ Match if at the beginning of the string.<br/>
@@ -18471,7 +18485,7 @@
             </summary>
             <param name="requestUri">请求地址</param>
             <param name="filePath">文件路径</param>
-            <param name="name">表单名称；默认值为 <c>file</c>。</param>
+            <param name="name">表单名称；默认值为：<c>file</c></param>
             <param name="onProgressChanged">用于传输进度发生变化时执行的委托</param>
             <param name="fileName">文件的名称</param>
             <param name="configure">自定义配置委托</param>
@@ -18488,7 +18502,7 @@
             </summary>
             <param name="requestUri">请求地址</param>
             <param name="filePath">文件路径</param>
-            <param name="name">表单名称；默认值为 <c>file</c>。</param>
+            <param name="name">表单名称；默认值为：<c>file</c></param>
             <param name="onProgressChanged">用于传输进度发生变化时执行的委托</param>
             <param name="fileName">文件的名称</param>
             <param name="configure">自定义配置委托</param>
@@ -18505,7 +18519,7 @@
             </summary>
             <param name="requestUri">请求地址</param>
             <param name="filePath">文件路径</param>
-            <param name="name">表单名称；默认值为 <c>file</c>。</param>
+            <param name="name">表单名称；默认值为：<c>file</c></param>
             <param name="fileName">文件的名称</param>
             <param name="configure">自定义配置委托</param>
             <param name="cancellationToken">
@@ -18521,7 +18535,7 @@
             </summary>
             <param name="requestUri">请求地址</param>
             <param name="filePath">文件路径</param>
-            <param name="name">表单名称；默认值为 <c>file</c>。</param>
+            <param name="name">表单名称；默认值为：<c>file</c></param>
             <param name="fileName">文件的名称</param>
             <param name="configure">自定义配置委托</param>
             <param name="cancellationToken">
@@ -18641,7 +18655,7 @@
                 压力测试
             </summary>
             <param name="requestUri">请求地址</param>
-            <param name="numberOfRequests">并发请求数量，默认值为：100。</param>
+            <param name="numberOfRequests">并发请求数量，默认值为：100</param>
             <param name="configure">自定义配置委托</param>
             <param name="completionOption">
                 <see cref="T:System.Net.Http.HttpCompletionOption" />
@@ -18658,7 +18672,7 @@
                 压力测试
             </summary>
             <param name="requestUri">请求地址</param>
-            <param name="numberOfRequests">并发请求数量，默认值为：100。</param>
+            <param name="numberOfRequests">并发请求数量，默认值为：100</param>
             <param name="configure">自定义配置委托</param>
             <param name="completionOption">
                 <see cref="T:System.Net.Http.HttpCompletionOption" />
@@ -22820,7 +22834,7 @@
                 向服务器发送消息
             </summary>
             <param name="message">字符串消息</param>
-            <param name="endOfMessage">是否作为消息的最后一部分，默认值为 <c>true</c>。</param>
+            <param name="endOfMessage">是否作为消息的最后一部分，默认值为：<c>true</c></param>
             <param name="cancellationToken">
                 <see cref="T:System.Threading.CancellationToken" />
             </param>
@@ -22833,7 +22847,7 @@
             <param name="webSocketMessageType">
                 <see cref="T:System.Net.WebSockets.WebSocketMessageType" />
             </param>
-            <param name="endOfMessage">是否作为消息的最后一部分，默认值为 <c>true</c>。</param>
+            <param name="endOfMessage">是否作为消息的最后一部分，默认值为：<c>true</c></param>
             <param name="cancellationToken">
                 <see cref="T:System.Threading.CancellationToken" />
             </param>
@@ -22845,7 +22859,7 @@
                 向服务器发送消息
             </summary>
             <param name="byteArray">二进制消息</param>
-            <param name="endOfMessage">是否作为消息的最后一部分，默认值为 <c>true</c>。</param>
+            <param name="endOfMessage">是否作为消息的最后一部分，默认值为：<c>true</c></param>
             <param name="cancellationToken">
                 <see cref="T:System.Threading.CancellationToken" />
             </param>
@@ -22867,7 +22881,7 @@
             <param name="closeStatus">
                 <see cref="T:System.Net.WebSockets.WebSocketCloseStatus" />
             </param>
-            <param name="closeDescription">关闭描述。默认值为：<c>Closing</c>。</param>
+            <param name="closeDescription">关闭描述。默认值为：<c>Closing</c></param>
             <param name="cancellationToken">
                 <see cref="T:System.Threading.CancellationToken" />
             </param>
@@ -23059,7 +23073,7 @@
             <summary>
                 接收服务器新消息缓冲区大小
             </summary>
-            <remarks>以字节为单位，默认值为 <c>4 KB</c>。</remarks>
+            <remarks>以字节为单位，默认值为：<c>4 KB</c>。</remarks>
         </member>
         <member name="P:HttpAgent.WebSocketClientOptions.Configure">
             <summary>
@@ -23518,29 +23532,8 @@
         <member name="M:System.Text.RegularExpressions.Generated.Utilities.StackPush(System.Int32[]@,System.Int32@,System.Int32,System.Int32,System.Int32)">
             <summary>Pushes 3 values onto the backtracking stack.</summary>
         </member>
-        <member name="F:System.Text.RegularExpressions.Generated.Utilities.WordCategoriesMask">
-            <summary>Provides a mask of Unicode categories that combine to form [\w].</summary>
-        </member>
-        <member name="P:System.Text.RegularExpressions.Generated.Utilities.WordCharBitmap">
-            <summary>Gets a bitmap for whether each character 0 through 127 is in [\w]</summary>
-        </member>
         <member name="F:System.Text.RegularExpressions.Generated.Utilities.s_ascii_FF0B0000000000000000">
             <summary>Supports searching for characters in or not in "0123456789;".</summary>
-        </member>
-        <member name="F:System.Text.RegularExpressions.Generated.Utilities.s_indexOfAnyStrings_OrdinalIgnoreCase_F5E0F783171641148150F5FF034A915A46A2F85A3F95E5BE9C3E3713E7208E1F">
-            <summary>Supports searching for the specified strings.</summary>
-        </member>
-        <member name="F:System.Text.RegularExpressions.Generated.Utilities.s_indexOfString_1F52B1A4D2E82B6FEDE25EC8C55F85BB36775196837076691C96925040F90D32">
-            <summary>Supports searching for the string "\\u".</summary>
-        </member>
-        <member name="F:System.Text.RegularExpressions.Generated.Utilities.s_indexOfString_24065539CD2593CB885B6092E92443DA15A8A09A496B09D6CC4B4CECC1ECA7AC">
-            <summary>Supports searching for the string "=?".</summary>
-        </member>
-        <member name="F:System.Text.RegularExpressions.Generated.Utilities.s_indexOfString_98B3E663A7AAF3D02DF13A5CC650116209DEF2EA5FBA87F199F35B6DBB3C92E3">
-            <summary>Supports searching for the string "?=".</summary>
-        </member>
-        <member name="F:System.Text.RegularExpressions.Generated.Utilities.s_indexOfString_EBC667BDABA1472FA863B5B39B31251EF2B4C95DD643BDECF694CB1CE7BDC178">
-            <summary>Supports searching for the string "[[".</summary>
         </member>
         <member name="T:Microsoft.Extensions.DependencyInjection.HttpRemoteServiceCollectionExtensions">
             <summary>
@@ -23585,14 +23578,35 @@
                 </para>
                 <para>注意：请确保使用的是根容器（Root ServiceProvider），使用作用域容器可能导致对象生命周期异常。</para>
             </remarks>
-            <param name="serviceProvider">应用程序的根服务提供器，必须已完成 <see cref="T:HttpAgent.IHttpRemoteService" /> 的注册。</param>
+            <param name="serviceProvider">应用程序的根服务提供器，必须已完成 <see cref="T:HttpAgent.IHttpRemoteService" /> 的注册</param>
             <returns>
                 <see cref="T:System.IServiceProvider" />
             </returns>
         </member>
     </members>
 </doc>
-" /> 的注册。</param>
+       <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection" />
+            </param>
+            <param name="httpRemoteBuilder">
+                <see cref="T:HttpAgent.HttpRemoteBuilder" />
+            </param>
+            <returns>
+                <see cref="T:HttpAgent.IHttpRemoteBuilder" />
+            </returns>
+        </member>
+        <member name="M:Microsoft.Extensions.DependencyInjection.HttpRemoteServiceCollectionExtensions.UseHttpRemoteClient(System.IServiceProvider)">
+            <summary>
+                将应用程序的主 <see cref="T:System.IServiceProvider" /> 注入到 <see cref="T:HttpAgent.HttpRemoteClient" />，使其优先使用该容器解析
+                <see cref="T:HttpAgent.IHttpRemoteService" /> 服务
+            </summary>
+            <remarks>
+                <para>
+                    调用此方法后，<see cref="P:HttpAgent.HttpRemoteClient.Service" /> 将从外部容器获取服务实例，而非自行构建独立 DI 容器。注入的容器生命周期由调用方管理，
+                    <see cref="M:HttpAgent.HttpRemoteClient.Dispose" /> 不会释放它。
+                </para>
+                <para>注意：请确保使用的是根容器（Root ServiceProvider），使用作用域容器可能导致对象生命周期异常。</para>
+            </remarks>
+            <param name="serviceProvider">应用程序的根服务提供器，必须已完成 <see cref="T:HttpAgent.IHttpRemoteService" /> 的注册</param>
             <returns>
                 <see cref="T:System.IServiceProvider" />
             </returns>

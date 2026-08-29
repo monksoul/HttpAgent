@@ -225,7 +225,7 @@ internal static partial class StringExtensions
     /// <param name="replacementSource">
     ///     <see cref="object" />
     /// </param>
-    /// <param name="prefix">模板字符串前缀；默认值为：<c>model</c>。</param>
+    /// <param name="prefix">模板字符串前缀；默认值为：<c>model</c></param>
     /// <param name="bindingFlags">
     ///     <see cref="BindingFlags" />
     /// </param>
