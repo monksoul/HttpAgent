@@ -17,7 +17,7 @@
         <Company>百签科技（广东）有限公司</Company>
         <Product>HttpAgent</Product>
         <Copyright>版权所有 © 2020-2026 百小僧及百签科技（广东）有限公司</Copyright>
-        <PackageProjectUrl>https://http.furion.net/</PackageProjectUrl>
+        <PackageProjectUrl>https://httpagent.net/</PackageProjectUrl>
         <PackageIcon>icon.png</PackageIcon>
         <PackageReadmeFile>README.md</PackageReadmeFile>
         <RepositoryUrl>https://gitee.com/dotnetchina/HttpAgent</RepositoryUrl>
