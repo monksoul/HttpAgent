@@ -64,7 +64,11 @@ public class HttpRemoteServiceCollectionExtensionsTests
         Assert.Contains(services, u => u.ServiceType == typeof(IHttpContentConverterFactory));
         Assert.Contains(services, u => u.ServiceType == typeof(IHttpRemoteService));
         Assert.Contains(services, u => u.ServiceType == typeof(IHttpTest));
+#if NET11_0_OR_GREATER
+        Assert.Equal(59, services.Count);
+#else
         Assert.Equal(57, services.Count);
+#endif
     }
 
     [Fact]

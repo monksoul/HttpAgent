@@ -22,6 +22,14 @@ public class HttpRemoteOptionsTests
         Assert.Null(httpRemoteOptions.RequestBuilderConfigurator);
         Assert.NotNull(httpRemoteOptions.FallbackLogger);
 
+#if NET11_0_OR_GREATER
+        Assert.False(HttpRemoteOptions._logColorEnabled);
+        Assert.False(httpRemoteOptions.LogColorEnabled);
+#else
+        Assert.True(HttpRemoteOptions._logColorEnabled);
+        Assert.True(httpRemoteOptions.LogColorEnabled);
+#endif
+
         Assert.True(HttpRemoteOptions.JsonSerializerOptionsDefault.PropertyNameCaseInsensitive);
         Assert.Equal(JsonNamingPolicy.CamelCase, HttpRemoteOptions.JsonSerializerOptionsDefault.PropertyNamingPolicy);
         Assert.Equal(JsonNumberHandling.AllowReadingFromString,
@@ -47,5 +55,22 @@ public class HttpRemoteOptionsTests
 
         Assert.NotNull(httpRemoteOptions.PipelineHandlerTypes);
         Assert.Empty(httpRemoteOptions.PipelineHandlerTypes);
+    }
+
+    [Fact]
+    public void SetLogColorEnabled_ReturnOK()
+    {
+        var httpRemoteOptions = new HttpRemoteOptions();
+#if NET11_0_OR_GREATER
+        Assert.False(HttpRemoteOptions._logColorEnabled);
+        Assert.False(httpRemoteOptions.LogColorEnabled);
+#else
+        Assert.True(HttpRemoteOptions._logColorEnabled);
+        Assert.True(httpRemoteOptions.LogColorEnabled);
+#endif
+
+        httpRemoteOptions.LogColorEnabled = false;
+        Assert.False(HttpRemoteOptions._logColorEnabled);
+        Assert.False(httpRemoteOptions.LogColorEnabled);
     }
 }

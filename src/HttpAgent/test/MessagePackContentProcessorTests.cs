@@ -87,8 +87,7 @@ public class MessagePackContentProcessorTests
         var serializeMethod = messagePackSerializerType.GetMethods(BindingFlags.Public | BindingFlags.Static)
             .SingleOrDefault(u =>
                 u is { Name: "Serialize", IsGenericMethod: true } && u.ReturnType == typeof(byte[]) &&
-                u.GetParameters().Length == 3 &&
-                u.GetGenericArguments().Length == 1)!;
+                u.GetParameters().Length == 1 && u.GetGenericArguments().Length == 1)!;
 
         var func = MessagePackContentProcessor.CreateSerializerDelegate(serializeMethod);
         Assert.NotNull(func);

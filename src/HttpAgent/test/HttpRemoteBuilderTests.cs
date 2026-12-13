@@ -422,7 +422,11 @@ public class HttpRemoteBuilderTests
         Assert.Contains(services, u => u.ServiceType == typeof(IHttpQuotaManager));
         Assert.Contains(services, u => u.ServiceType == typeof(IHttpETagCache));
 
+#if NET11_0_OR_GREATER
+        Assert.Equal(53, services.Count);
+#else
         Assert.Equal(51, services.Count);
+#endif
     }
 
     [Fact]
@@ -442,7 +446,11 @@ public class HttpRemoteBuilderTests
         Assert.Contains(services, u => u.ServiceType == typeof(IHttpRemoteService));
         Assert.True(services.First(u => u.ServiceType == typeof(IObjectContentConverterFactory)).ImplementationType ==
                     typeof(ObjectContentConverterFactory));
+#if NET11_0_OR_GREATER
+        Assert.Equal(55, services.Count);
+#else
         Assert.Equal(53, services.Count);
+#endif
     }
 
     [Fact]
@@ -460,7 +468,11 @@ public class HttpRemoteBuilderTests
         Assert.Contains(services, u => u.ServiceType == typeof(IObjectContentConverterFactory));
         Assert.True(services.First(u => u.ServiceType == typeof(IObjectContentConverterFactory)).ImplementationType ==
                     typeof(CustomObjectContentConverterFactory));
+#if NET11_0_OR_GREATER
+        Assert.Equal(53, services.Count);
+#else
         Assert.Equal(51, services.Count);
+#endif
     }
 
     [Fact]
@@ -480,7 +492,11 @@ public class HttpRemoteBuilderTests
         Assert.Contains(services, u => u.ServiceType == typeof(IObjectContentConverterFactory));
         Assert.True(services.First(u => u.ServiceType == typeof(IObjectContentConverterFactory)).ImplementationType ==
                     typeof(CustomObjectContentConverterFactory));
+#if NET11_0_OR_GREATER
+        Assert.Equal(55, services.Count);
+#else
         Assert.Equal(53, services.Count);
+#endif
     }
 
     [Fact]
@@ -663,7 +679,11 @@ public class HttpRemoteBuilderTests
         builder.Build(services);
         Assert.Contains(services, u => u.ServiceType == typeof(IHttpRemoteLogger));
         Assert.Contains(services, u => u.ImplementationFactory is not null);
+#if NET11_0_OR_GREATER
+        Assert.Equal(53, services.Count);
+#else
         Assert.Equal(51, services.Count);
+#endif
     }
 
     [Fact]
@@ -677,6 +697,10 @@ public class HttpRemoteBuilderTests
         builder.Build(services);
         Assert.Contains(services, u => u.ServiceType == typeof(IHttpRemoteLogger));
         Assert.Contains(services, u => u.ImplementationFactory is not null);
+#if NET11_0_OR_GREATER
+        Assert.Equal(55, services.Count);
+#else
         Assert.Equal(53, services.Count);
+#endif
     }
 }

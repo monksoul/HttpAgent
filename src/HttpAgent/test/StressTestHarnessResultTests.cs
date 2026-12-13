@@ -51,6 +51,10 @@ public class StressTestHarnessResultTests
     [Fact]
     public void ToString_ReturnOK()
     {
+#if NET11_0_OR_GREATER
+        HttpRemoteOptions._logColorEnabled = true;
+#endif
+
         double[] responseTimes =
             [7207818, 5979207, 4279881, 9191534, 9209802, 6536028, 4388344, 3655751, 6319666, 6184336];
 

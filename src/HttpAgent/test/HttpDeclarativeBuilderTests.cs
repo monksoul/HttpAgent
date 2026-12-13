@@ -120,6 +120,9 @@ public class HttpDeclarativeBuilderTests
     [Fact]
     public void Build_ReturnOK()
     {
+#if NET11_0_OR_GREATER
+        HttpRemoteOptions._logColorEnabled = true;
+#endif
         var method = typeof(IHttpDeclarativeTest).GetMethod(nameof(IHttpDeclarativeTest.Method1))!;
         var builder = new HttpDeclarativeBuilder(method, []);
         using var serviceProvider = new ServiceCollection().BuildServiceProvider();

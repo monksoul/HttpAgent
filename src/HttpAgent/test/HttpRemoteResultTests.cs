@@ -181,6 +181,9 @@ public class HttpRemoteResultTests
     [Fact]
     public void ToString_ReturnOK()
     {
+#if NET11_0_OR_GREATER
+        HttpRemoteOptions._logColorEnabled = true;
+#endif
         var httpRequestMessage = new HttpRequestMessage(HttpMethod.Get, new Uri("http://localhost"));
         httpRequestMessage.Headers.TryAddWithoutValidation("Accept", "application/json");
         httpRequestMessage.Headers.TryAddWithoutValidation("Accept-Encoding", "gzip, deflate");

@@ -8552,13 +8552,14 @@
                 提供字符串实用方法
             </summary>
         </member>
-        <member name="M:HttpAgent.Core.Utilities.StringUtility.FormatKeyValuesSummary(System.Collections.Generic.IEnumerable{System.Collections.Generic.KeyValuePair{System.String,System.Collections.Generic.IEnumerable{System.String}}},System.String,System.Boolean)">
+        <member name="M:HttpAgent.Core.Utilities.StringUtility.FormatKeyValuesSummary(System.Collections.Generic.IEnumerable{System.Collections.Generic.KeyValuePair{System.String,System.Collections.Generic.IEnumerable{System.String}}},System.String,System.Boolean,System.Boolean)">
             <summary>
                 格式化键值集合摘要
             </summary>
             <param name="keyValues">键值集合</param>
             <param name="summary">摘要</param>
             <param name="skipEmptyValues">是否跳过值为空的项，默认值为：<c>false</c></param>
+            <param name="colorTextEnabled">是否启用带颜色文本，默认值为：<c>true</c></param>
             <returns>
                 <see cref="T:System.String" />
             </returns>
@@ -9979,6 +9980,18 @@
                 <see cref="T:System.Text.Encoding" />
             </returns>
         </member>
+        <member name="M:HttpAgent.Helpers.GetColorText(System.String,System.String,System.Boolean,System.Boolean)">
+            <summary>
+                获取带颜色的文本
+            </summary>
+            <param name="text">文本</param>
+            <param name="color">颜色。可选值：blue、green、yellow、red、cyan 和 gray；其他值默认为灰色。默认值为：gray</param>
+            <param name="bold">是否加粗显示</param>
+            <param name="italic">是否斜体显示</param>
+            <returns>
+                <see cref="T:System.String" />
+            </returns>
+        </member>
         <member name="M:HttpAgent.Helpers.RFC2047Regex">
             <remarks>
             Pattern:<br/>
@@ -11219,11 +11232,11 @@
             ○ Match '\u001b'.<br/>
             ○ Match with 2 alternative expressions, atomically.<br/>
                 ○ Match a sequence of expressions.<br/>
-                    ○ Match an empty string.<br/>
+                    ○ Match '['.<br/>
                     ○ Match a character in the set [0-9;] atomically any number of times.<br/>
                     ○ Match a character in the set [A-Za-z].<br/>
                 ○ Match a sequence of expressions.<br/>
-                    ○ Match an empty string.<br/>
+                    ○ Match ']'.<br/>
                     ○ Match a character other than '\n' lazily any number of times.<br/>
                     ○ Match '\a'.<br/>
             </code>
@@ -12718,6 +12731,12 @@
             </summary>
             <remarks>参考文献：https://learn.microsoft.com/zh-cn/dotnet/standard/serialization/system-text-json/configure-options。</remarks>
         </member>
+        <member name="F:HttpAgent.HttpRemoteOptions._logColorEnabled">
+            <summary>
+                是否启用日志输出的颜色文本
+            </summary>
+            <remarks>默认值为：<c>true</c>。</remarks>
+        </member>
         <member name="P:HttpAgent.HttpRemoteOptions.DefaultContentType">
             <summary>
                 默认请求内容类型
@@ -12778,6 +12797,12 @@
             <summary>
                 未注册日志服务时的备用日志输出委托
             </summary>
+        </member>
+        <member name="P:HttpAgent.HttpRemoteOptions.LogColorEnabled">
+            <summary>
+                是否启用日志输出的颜色文本
+            </summary>
+            <remarks>默认值为：<c>true</c>。</remarks>
         </member>
         <member name="P:HttpAgent.HttpRemoteOptions.DeclarativeExtractors">
             <summary>
@@ -23535,21 +23560,6 @@
         <member name="F:System.Text.RegularExpressions.Generated.Utilities.s_ascii_FF0B0000000000000000">
             <summary>Supports searching for characters in or not in "0123456789;".</summary>
         </member>
-        <member name="F:System.Text.RegularExpressions.Generated.Utilities.s_indexOfAnyStrings_OrdinalIgnoreCase_F5E0F783171641148150F5FF034A915A46A2F85A3F95E5BE9C3E3713E7208E1F">
-            <summary>Supports searching for the specified strings.</summary>
-        </member>
-        <member name="F:System.Text.RegularExpressions.Generated.Utilities.s_indexOfString_1F52B1A4D2E82B6FEDE25EC8C55F85BB36775196837076691C96925040F90D32">
-            <summary>Supports searching for the string "\\u".</summary>
-        </member>
-        <member name="F:System.Text.RegularExpressions.Generated.Utilities.s_indexOfString_24065539CD2593CB885B6092E92443DA15A8A09A496B09D6CC4B4CECC1ECA7AC">
-            <summary>Supports searching for the string "=?".</summary>
-        </member>
-        <member name="F:System.Text.RegularExpressions.Generated.Utilities.s_indexOfString_98B3E663A7AAF3D02DF13A5CC650116209DEF2EA5FBA87F199F35B6DBB3C92E3">
-            <summary>Supports searching for the string "?=".</summary>
-        </member>
-        <member name="F:System.Text.RegularExpressions.Generated.Utilities.s_indexOfString_EBC667BDABA1472FA863B5B39B31251EF2B4C95DD643BDECF694CB1CE7BDC178">
-            <summary>Supports searching for the string "[[".</summary>
-        </member>
         <member name="T:Microsoft.Extensions.DependencyInjection.HttpRemoteServiceCollectionExtensions">
             <summary>
                 HTTP 远程请求模块 <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection" /> 扩展类
@@ -23600,7 +23610,26 @@
         </member>
     </members>
 </doc>
-�导致对象生命周期异常。</para>
+       <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection" />
+            </param>
+            <param name="httpRemoteBuilder">
+                <see cref="T:HttpAgent.HttpRemoteBuilder" />
+            </param>
+            <returns>
+                <see cref="T:HttpAgent.IHttpRemoteBuilder" />
+            </returns>
+        </member>
+        <member name="M:Microsoft.Extensions.DependencyInjection.HttpRemoteServiceCollectionExtensions.UseHttpRemoteClient(System.IServiceProvider)">
+            <summary>
+                将应用程序的主 <see cref="T:System.IServiceProvider" /> 注入到 <see cref="T:HttpAgent.HttpRemoteClient" />，使其优先使用该容器解析
+                <see cref="T:HttpAgent.IHttpRemoteService" /> 服务
+            </summary>
+            <remarks>
+                <para>
+                    调用此方法后，<see cref="P:HttpAgent.HttpRemoteClient.Service" /> 将从外部容器获取服务实例，而非自行构建独立 DI 容器。注入的容器生命周期由调用方管理，
+                    <see cref="M:HttpAgent.HttpRemoteClient.Dispose" /> 不会释放它。
+                </para>
+                <para>注意：请确保使用的是根容器（Root ServiceProvider），使用作用域容器可能导致对象生命周期异常。</para>
             </remarks>
             <param name="serviceProvider">应用程序的根服务提供器，必须已完成 <see cref="T:HttpAgent.IHttpRemoteService" /> 的注册</param>
             <returns>

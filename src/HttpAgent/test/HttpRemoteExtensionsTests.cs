@@ -60,6 +60,9 @@ public class HttpRemoteExtensionsTests
     [Fact]
     public void ProfilerHeaders_HttpRequestMessage_ReturnOK()
     {
+#if NET11_0_OR_GREATER
+        HttpRemoteOptions._logColorEnabled = true;
+#endif
         var httpRequestMessage = new HttpRequestMessage();
         httpRequestMessage.Headers.TryAddWithoutValidation("Accept", "application/json");
         httpRequestMessage.Headers.TryAddWithoutValidation("Accept-Encoding", "gzip, deflate");
@@ -74,6 +77,9 @@ public class HttpRemoteExtensionsTests
     [Fact]
     public void ProfilerHeaders_HttpRequestMessage_WithContent_ReturnOK()
     {
+#if NET11_0_OR_GREATER
+        HttpRemoteOptions._logColorEnabled = true;
+#endif
         var httpRequestMessage = new HttpRequestMessage();
         httpRequestMessage.Content = new StringContent("Furion", Encoding.UTF8, "application/json");
         httpRequestMessage.Headers.TryAddWithoutValidation("Accept", "application/json");
@@ -90,6 +96,9 @@ public class HttpRemoteExtensionsTests
     [Fact]
     public void ProfilerHeaders_HttpRequestMessage_WithHttpClient_ReturnOK()
     {
+#if NET11_0_OR_GREATER
+        HttpRemoteOptions._logColorEnabled = true;
+#endif
         var httpRequestMessage = new HttpRequestMessage();
         httpRequestMessage.Headers.TryAddWithoutValidation("Accept", "application/json");
         httpRequestMessage.Headers.TryAddWithoutValidation("Accept-Encoding", "gzip, deflate");
@@ -108,6 +117,9 @@ public class HttpRemoteExtensionsTests
     [Fact]
     public void ProfilerHeaders_HttpResponseMessage_ReturnOK()
     {
+#if NET11_0_OR_GREATER
+        HttpRemoteOptions._logColorEnabled = true;
+#endif
         var httpResponseMessage = new HttpResponseMessage();
         httpResponseMessage.Headers.TryAddWithoutValidation("Accept", "application/json");
         httpResponseMessage.Headers.TryAddWithoutValidation("Accept-Encoding", "gzip, deflate");
@@ -132,6 +144,9 @@ public class HttpRemoteExtensionsTests
     [Fact]
     public void ProfilerGeneralAndHeaders_ReturnOK()
     {
+#if NET11_0_OR_GREATER
+        HttpRemoteOptions._logColorEnabled = true;
+#endif
         var httpRequestMessage = new HttpRequestMessage(HttpMethod.Get, new Uri("http://localhost"));
         httpRequestMessage.Headers.TryAddWithoutValidation("Accept", "application/json");
         httpRequestMessage.Headers.TryAddWithoutValidation("Accept-Encoding", "gzip, deflate");
@@ -198,6 +213,9 @@ public class HttpRemoteExtensionsTests
     [Fact]
     public void GetHexDump_ReturnOK()
     {
+#if NET11_0_OR_GREATER
+        HttpRemoteOptions._logColorEnabled = true;
+#endif
         var buffer = new byte[32];
         for (var i = 0; i < 32; i++)
         {
@@ -250,6 +268,9 @@ public class HttpRemoteExtensionsTests
     [Fact]
     public async Task FormatContentBodyAsync_ReturnOK()
     {
+#if NET11_0_OR_GREATER
+        HttpRemoteOptions._logColorEnabled = true;
+#endif
         var stringContent = new StringContent("Hello World", Encoding.UTF8, "text/plain");
         var (body, totalRead, isTruncated) = await HttpRemoteExtensions.FormatContentBodyAsync(
             stringContent, 5120, false, null, null, TestContext.Current.CancellationToken);
@@ -279,6 +300,9 @@ public class HttpRemoteExtensionsTests
     [Fact]
     public async Task ProfilerAsync_ReturnOK()
     {
+#if NET11_0_OR_GREATER
+        HttpRemoteOptions._logColorEnabled = true;
+#endif
         Assert.Null(await HttpRemoteExtensions.ProfilerAsync(null,
             cancellationToken: TestContext.Current.CancellationToken));
 
@@ -421,6 +445,9 @@ public class HttpRemoteExtensionsTests
     [Fact]
     public async Task ProfilerAsync_304NotModified_EmptyContent_ReturnOK()
     {
+#if NET11_0_OR_GREATER
+        HttpRemoteOptions._logColorEnabled = true;
+#endif
         var resp304 = new HttpResponseMessage(HttpStatusCode.NotModified);
         resp304.Content = new StringContent("");
         var result = await resp304.Content.ProfilerAsync(httpResponseMessage: resp304,

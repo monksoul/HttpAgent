@@ -388,4 +388,35 @@ public class HelpersTests
         Assert.NotNull(macAddress);
         Assert.Contains('-', macAddress);
     }
+
+    [Theory]
+    [InlineData(null, null, false, false, null)]
+    [InlineData("", null, false, false, "")]
+    [InlineData(" ", null, false, false, "\e[90m \e[0m")]
+    [InlineData("Furion", null, false, false, "\e[90mFurion\e[0m")]
+    [InlineData("Furion", null, false, true, "\e[90m\e[3mFurion\e[0m")]
+    [InlineData("\e[1mFurion", null, true, false, "\e[90m\e[1mFurion\e[0m")]
+    [InlineData("Furion\e[0m", null, false, false, "\e[90mFurion\e[0m")]
+    [InlineData("\e[1mFurion\e[0m", null, true, false, "\e[90m\e[1mFurion\e[0m")]
+    [InlineData("Furion", "blue", false, false, "\e[34mFurion\e[0m")]
+    [InlineData("Furion", "green", false, false, "\e[32mFurion\e[0m")]
+    [InlineData("Furion", "yellow", false, false, "\e[33mFurion\e[0m")]
+    [InlineData("Furion", "red", false, false, "\e[31mFurion\e[0m")]
+    [InlineData("Furion", "cyan", false, false, "\e[36mFurion\e[0m")]
+    [InlineData("Furion", "pink", false, false, "\e[90mFurion\e[0m")]
+    public void GetColorText_ReturnOK(string? text, string? color, bool bold, bool italic, string? expected)
+    {
+#if NET11_0_OR_GREATER
+        HttpRemoteOptions._logColorEnabled = true;
+#endif
+        Assert.Equal(expected, HttpAgent.Helpers.GetColorText(text, color, bold, italic));
+    }
+
+    [Fact]
+    public void GetColorText_WithLogColorEnabled_False_ReturnOK()
+    {
+        Assert.Equal("\e[34mFurion\e[0m", HttpAgent.Helpers.GetColorText("Furion", "blue"));
+        _ = new HttpRemoteOptions { LogColorEnabled = false };
+        Assert.Equal("Furion", HttpAgent.Helpers.GetColorText("Furion", "blue"));
+    }
 }

@@ -111,6 +111,9 @@ public class FileTransferProgressTests
     [Fact]
     public void ToString_ReturnOK()
     {
+#if NET11_0_OR_GREATER
+        HttpRemoteOptions._logColorEnabled = true;
+#endif
         var fileTransferProgress =
             new FileTransferProgress(@"C:\Workspaces\furion.index.html", 1000000L);
         fileTransferProgress.UpdateProgress(500000, TimeSpan.FromMilliseconds(200));
